@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบรายงาน คะแนนความประพฤติ รายชั้น แบบภาพรวม</title>
+
+  <!-- โหลดฟอนต์ Sarabun สำหรับอุปกรณ์ที่ไม่มี TH Sarabun New ในเครื่อง -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --purple-900: #4C1D95;
+      --purple-800: #5B21B6;
+      --purple-700: #6D28D9;
+      --purple-600: #7C3AED;
+      --purple-100: #EDE9FE;
+      --purple-50: #F5F3FF;
+      --text-main: #1F2937;
+      --text-muted: #4B5563;
+      --border-soft: #DDD6FE;
+      --success-bg: #ECFDF5;
+      --success-border: #6EE7B7;
+      --success-text: #065F46;
+      --error-bg: #FEF2F2;
+      --error-border: #FCA5A5;
+      --error-text: #991B1B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'TH Sarabun New', 'Sarabun', sans-serif;
+      background: linear-gradient(160deg, var(--purple-50) 0%, #FFFFFF 55%, var(--purple-100) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 36px;
+      font-size: 20px;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      background: #FFFFFF;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(91, 33, 182, 0.12);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--purple-900) 0%, var(--purple-700) 100%);
+      color: #FFFFFF;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 19px;
+      color: #EDE9FE;
+      font-weight: 400;
+    }
+
+    .content {
+      padding: 24px 20px 28px;
+    }
+
+    .instruction {
+      background: var(--purple-50);
+      border-left: 5px solid var(--purple-600);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 22px;
+      font-size: 19px;
+      color: var(--purple-900);
+    }
+
+    .grade-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 540px) {
+      .grade-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .header h1 {
+        font-size: 30px;
+      }
+    }
+
+    .grade-btn {
+      font-family: 'TH Sarabun New', 'Sarabun', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 16px 18px;
+      background: #FFFFFF;
+      border: 2px solid var(--border-soft);
+      border-radius: 14px;
+      color: var(--purple-900);
+      font-size: 21px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      box-shadow: 0 2px 6px rgba(109, 40, 217, 0.06);
+    }
+
+    .grade-btn:hover:not(:disabled) {
+      background: var(--purple-50);
+      border-color: var(--purple-600);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(109, 40, 217, 0.14);
+    }
+
+    .grade-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .grade-btn.active {
+      background: var(--purple-700);
+      border-color: var(--purple-700);
+      color: #FFFFFF;
+    }
+
+    .grade-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .grade-btn.active:disabled {
+      opacity: 1;
+    }
+
+    .grade-tag {
+      background: var(--purple-100);
+      color: var(--purple-800);
+      font-size: 18px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      margin-left: 10px;
+    }
+
+    .grade-btn.active .grade-tag {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    /* กล่องแจ้งเตือนสถานะ */
+    .status-box {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 14px;
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .status-box.show {
+      display: block;
+    }
+
+    .status-loading {
+      background: var(--purple-50);
+      border: 1.5px solid var(--purple-600);
+      color: var(--purple-900);
+      text-align: center;
+    }
+
+    .status-success {
+      background: var(--success-bg);
+      border: 1.5px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .status-error {
+      background: var(--error-bg);
+      border: 1.5px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .status-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .status-desc {
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid var(--purple-100);
+      border-top: 4px solid var(--purple-700);
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      animation: spin 0.9s linear infinite;
+    }
+
+    .download-link-btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: var(--purple-700);
+      color: #FFFFFF;
+      font-size: 21px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 12px;
+      transition: background 0.2s ease;
+    }
+
+    .download-link-btn:hover {
+      background: var(--purple-900);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 14px 20px 20px;
+      font-size: 17px;
+      color: var(--text-muted);
+      border-top: 1px solid #F3F4F6;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="header-badge">ระบบดูแลช่วยเหลือนักเรียน</div>
+      <h1>ระบบรายงาน คะแนนความประพฤติ รายชั้น แบบภาพรวม</h1>
+      <p>เลือกระดับชั้นที่ต้องการเพื่อสร้างและดาวน์โหลดไฟล์รายงาน (.xlsx)</p>
+    </header>
+
+    <section class="content">
+      <div class="instruction">
+        <strong>คำแนะนำ:</strong> แตะเลือกระดับชั้นด้านล่าง ระบบจะประมวลผลข้อมูลจากฐานข้อมูลและส่งออกเป็นไฟล์ Excel แยกชีตตามห้องเรียนโดยอัตโนมัติ
+      </div>
+
+      <div class="grade-grid" id="gradeGrid">
+        <button type="button" class="grade-btn" data-grade="ม.1" onclick="requestReport('ม.1', 'ระดับชั้นมัธยมศึกษาปีที่ 1', this)">
+          <span>ระดับชั้นมัธยมศึกษาปีที่ 1</span>
+          <span class="grade-tag">ม.1</span>
+        </button>
+
+        <button type="button" class="grade-btn" data-grade="ม.2" onclick="requestReport('ม.2', 'ระดับชั้นมัธยมศึกษาปีที่ 2', this)">
+          <span>ระดับชั้นมัธยมศึกษาปีที่ 2</span>
+          <span class="grade-tag">ม.2</span>
+        </button>
+
+        <button type="button" class="grade-btn" data-grade="ม.3" onclick="requestReport('ม.3', 'ระดับชั้นมัธยมศึกษาปีที่ 3', this)">
+          <span>ระดับชั้นมัธยมศึกษาปีที่ 3</span>
+          <span class="grade-tag">ม.3</span>
+        </button>
+
+        <button type="button" class="grade-btn" data-grade="ม.4" onclick="requestReport('ม.4', 'ระดับชั้นมัธยมศึกษาปีที่ 4', this)">
+          <span>ระดับชั้นมัธยมศึกษาปีที่ 4</span>
+          <span class="grade-tag">ม.4</span>
+        </button>
+
+        <button type="button" class="grade-btn" data-grade="ม.5" onclick="requestReport('ม.5', 'ระดับชั้นมัธยมศึกษาปีที่ 5', this)">
+          <span>ระดับชั้นมัธยมศึกษาปีที่ 5</span>
+          <span class="grade-tag">ม.5</span>
+        </button>
+
+        <button type="button" class="grade-btn" data-grade="ม.6" onclick="requestReport('ม.6', 'ระดับชั้นมัธยมศึกษาปีที่ 6', this)">
+          <span>ระดับชั้นมัธยมศึกษาปีที่ 6</span>
+          <span class="grade-tag">ม.6</span>
+        </button>
+      </div>
+
+      <!-- พื้นที่แสดงสถานะการทำงานและการแจ้งเตือน -->
+      <div id="statusBox" class="status-box" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer">
+      ระบบรายงานคะแนนความประพฤติ • รองรับการใช้งานบนโทรศัพท์มือถือและคอมพิวเตอร์
+    </footer>
+  </main>
+
+  <script>
+    const GAS_WEB_APP_URL = "https://script.google.com/a/macros/bua-yai.ac.th/s/AKfycbyYR1C_Wzv_RZeQj6V0RssXWASpCcHFmayloKaQZ_bPH2TqoX3-fQOPweIW3p-EEpWT/exec";
+    let isProcessing = false;
+
+    function setButtonsState(disabled, activeBtn = null) {
+      const buttons = document.querySelectorAll('.grade-btn');
+      buttons.forEach(btn => {
+        btn.disabled = disabled;
+        btn.classList.remove('active');
+      });
+      if (activeBtn) {
+        activeBtn.classList.add('active');
+      }
+    }
+
+    function showStatus(type, htmlContent) {
+      const box = document.getElementById('statusBox');
+      box.className = `status-box show status-${type}`;
+      box.innerHTML = htmlContent;
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function triggerDownload(url) {
+      const link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    async function requestReport(gradeCode, gradeLabel, buttonEl) {
+      if (isProcessing) return;
+
+      isProcessing = true;
+      setButtonsState(true, buttonEl);
+
+      showStatus('loading', `
+        <div class="spinner"></div>
+        <div class="status-title">กำลังสร้างไฟล์รายงาน ${gradeLabel}</div>
+        <div class="status-desc">ระบบกำลังรวบรวมรายชื่อ จัดรูปแบบตาราง และเตรียมไฟล์ Excel กรุณารอสักครู่ (ประมาณ 10–30 วินาที)...</div>
+      `);
+
+      try {
+        const requestUrl = `${GAS_WEB_APP_URL}?grade=${encodeURIComponent(gradeCode)}`;
+        const response = await fetch(requestUrl, {
+          method: 'GET',
+          redirect: 'follow'
+        });
+
+        if (!response.ok) {
+          throw new Error(`เซิร์ฟเวอร์ตอบกลับด้วยรหัสข้อผิดพลาด (${response.status})`);
+        }
+
+        const data = await response.json();
+
+        if (data.status === 'success' && data.url) {
+          const sheetInfo = data.sheetCount ? `จำนวน ${data.sheetCount} ห้องเรียน` : '';
+          const fileInfo = data.fileName ? `ชื่อไฟล์: ${data.fileName}` : '';
+
+          showStatus('success', `
+            <div class="status-title">สร้างรายงาน ${gradeLabel} เสร็จสมบูรณ์</div>
+            <div class="status-desc">
+              ประมวลผลข้อมูลเรียบร้อยแล้ว ${sheetInfo}<br>
+              ${fileInfo}
+            </div>
+            <a href="${data.url}" target="_blank" rel="noopener noreferrer" class="download-link-btn">
+              ดาวน์โหลดไฟล์ Excel (.xlsx)
+            </a>
+          `);
+
+          // สั่งดาวน์โหลดอัตโนมัติ (กรณีมือถือบล็อกป๊อปอัป ผู้ใช้ยังกดปุ่มด้านบนได้ทันที)
+          triggerDownload(data.url);
+        } else {
+          throw new Error(data.message || 'ไม่สามารถสร้างไฟล์รายงานได้ กรุณาลองใหม่อีกครั้ง');
+        }
+      } catch (error) {
+        let detailMessage = error.message;
+        if (error instanceof TypeError || detailMessage.includes('Failed to fetch') || detailMessage.includes('Unexpected token')) {
+          detailMessage = 'ไม่สามารถเชื่อมต่อกับ Google Apps Script ได้ กรุณาตรวจสอบว่าได้ปรับโค้ด doGet(e) ให้คืนค่า JSON และตั้งค่าการ Deploy เป็น "ทุกคน (Anyone)" แล้ว';
+        }
+
+        showStatus('error', `
+          <div class="status-title">ไม่สามารถดำเนินการได้</div>
+          <div class="status-desc">${detailMessage}</div>
+        `);
+      } finally {
+        isProcessing = false;
+        setButtonsState(false);
+      }
+    }
+  </script>
+</body>
+</html>
