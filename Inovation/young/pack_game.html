@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ภารกิจจัดเป้ยุวกาชาด ม.2 | โรงเรียนบัวใหญ่</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #9B1C1C;
+      --primary-light: #FEF2F2;
+      --primary-dark: #7F1D1D;
+      --accent: #1D4ED8;
+      --accent-bg: #EFF6FF;
+      --success: #15803D;
+      --success-bg: #F0FDF4;
+      --warning: #B45309;
+      --warning-bg: #FFFBEB;
+      --danger: #DC2626;
+      --bg: #F3F4F6;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #4B5563;
+      --border: #D1D5DB;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Sarabun', 'TH Sarabun New', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .app-container {
+      max-width: 500px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      padding-bottom: 36px;
+    }
+
+    /* ส่วนหัว */
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #FFFFFF;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .header-sub {
+      font-size: 14px;
+      opacity: 0.92;
+      margin: 2px 0 0;
+    }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .status-bar {
+      display: none;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 8px 12px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .status-bar.active { display: flex; }
+
+    .timer-pill {
+      background: #FFFFFF;
+      color: var(--primary);
+      padding: 2px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      min-width: 78px;
+      text-align: center;
+    }
+
+    .timer-pill.urgent {
+      background: #FDE047;
+      color: #7F1D1D;
+      animation: pulse 0.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .screen {
+      display: none;
+      padding: 16px;
+    }
+
+    .screen.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      margin-bottom: 14px;
+      border: 1px solid #E5E7EB;
+    }
+
+    .card-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 8px;
+    }
+
+    .card-desc {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    /* ฟอร์ม */
+    .form-group { margin-bottom: 12px; }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 17px;
+      background: #FFFFFF;
+      color: var(--text);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(155, 28, 28, 0.12);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .buddy-box {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .buddy-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 8px;
+    }
+
+    /* ปุ่ม */
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-accent { background: var(--accent); color: #FFFFFF; }
+    .btn-success { background: var(--success); color: #FFFFFF; }
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      margin-top: 10px;
+    }
+
+    /* กล่องภารกิจ Movement */
+    .movement-banner {
+      background: var(--warning-bg);
+      border: 2px dashed #D97706;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .movement-badge {
+      display: inline-block;
+      background: #D97706;
+      color: #FFFFFF;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .movement-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: #92400E;
+      margin: 0 0 6px;
+    }
+
+    .verify-msg {
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 4px;
+      min-height: 20px;
+    }
+
+    .verify-ok { color: var(--success); }
+    .verify-err { color: var(--danger); }
+
+    /* ตัวนับเขย่ามือถือ */
+    .shake-meter-box {
+      background: #F9FAFB;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .shake-count {
+      font-size: 46px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .progress-bg {
+      height: 16px;
+      background: #E5E7EB;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      transition: width 0.2s ease;
+    }
+
+    .fallback-box {
+      display: none;
+      background: var(--accent-bg);
+      border: 1.5px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    /* ภารกิจออกเสียงภาษาอังกฤษ */
+    .word-card {
+      background: var(--accent-bg);
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 20px 14px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .word-en {
+      font-size: 42px;
+      font-weight: 700;
+      color: #1E3A8A;
+      letter-spacing: 1px;
+      margin: 4px 0;
+    }
+
+    .word-th {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .heard-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin: 12px 0;
+      font-size: 16px;
+      text-align: center;
+      min-height: 46px;
+    }
+
+    .mic-btn {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      width: 100%;
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mic-btn.listening {
+      background: #DC2626;
+      animation: pulse 0.9s infinite;
+    }
+
+    .word-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .word-dot {
+      padding: 4px 12px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      background: #E5E7EB;
+      color: var(--muted);
+    }
+
+    .word-dot.done { background: var(--success); color: #FFFFFF; }
+    .word-dot.current { background: var(--accent); color: #FFFFFF; }
+
+    /* ด่าน 1: คัดของจำเป็น */
+    .weight-panel {
+      background: #F9FAFB;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .weight-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .item-card {
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 98px;
+    }
+
+    .item-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 2px rgba(155, 28, 28, 0.15);
+    }
+
+    .item-icon { font-size: 26px; margin-bottom: 4px; }
+    .item-name { font-size: 15px; font-weight: 700; line-height: 1.3; }
+    .item-weight { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+    /* ด่าน 2: จัดโซน */
+    .chip-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      min-height: 54px;
+      padding: 10px;
+      background: #F9FAFB;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+    }
+
+    .item-chip {
+      background: #FFFFFF;
+      border: 2px solid var(--accent);
+      color: #1E3A8A;
+      border-radius: 24px;
+      padding: 7px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .item-chip.active-chip {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .zone-box {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #FFFFFF;
+      cursor: pointer;
+    }
+
+    .zone-box.highlight-zone {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+    }
+
+    .zone-title { font-size: 16px; font-weight: 700; color: var(--primary); margin: 0 0 2px; }
+    .zone-hint { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .zone-items { display: flex; flex-wrap: wrap; gap: 6px; min-height: 32px; }
+
+    .placed-chip {
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary);
+      color: var(--primary-dark);
+      border-radius: 18px;
+      padding: 4px 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* ด่าน 3 */
+    .scenario-box {
+      background: var(--accent-bg);
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 17px;
+      font-weight: 600;
+      color: #1E3A8A;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .choice-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+    .choice-btn.wrong { background: var(--primary-light); border-color: var(--danger); color: var(--danger); }
+
+    .feedback-box {
+      display: none;
+      background: var(--success-bg);
+      border: 1.5px solid var(--success);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 16px;
+    }
+
+    .feedback-box.active { display: block; }
+
+    /* สรุปคะแนนและตาราง */
+    .total-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .total-banner .big-score { font-size: 42px; font-weight: 700; line-height: 1.1; }
+
+    .score-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .score-tile {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .score-tile-val { font-size: 24px; font-weight: 700; color: var(--primary); }
+    .score-tile-label { font-size: 14px; color: var(--muted); }
+
+    .lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+      margin-top: 8px;
+    }
+
+    .lb-table th, .lb-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #E5E7EB;
+      text-align: left;
+    }
+
+    .lb-table th { background: #F9FAFB; font-weight: 700; color: var(--primary); }
+    .lb-table td.num, .lb-table th.num { text-align: right; }
+    .rank-1 { background: #FEF9C3; font-weight: 700; }
+
+    .sync-status {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .sync-loading { background: var(--accent-bg); color: var(--accent); }
+    .sync-ok { background: var(--success-bg); color: var(--success); }
+    .sync-err { background: var(--primary-light); color: var(--danger); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #1F2937;
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      z-index: 100;
+      opacity: 0;
+      transition: all 0.25s ease;
+      max-width: 92%;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.success { background: var(--success); }
+    .toast.error { background: var(--danger); }
+    .toast.info { background: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- ส่วนหัว -->
+    <div class="header">
+      <div class="header-top">
+        <div>
+          <h1 class="header-title">ภารกิจจัดเป้ยุวกาชาด ม.2</h1>
+          <p class="header-sub">เดินทางไกลพักแรม 2 วัน 1 คืน | โรงเรียนบัวใหญ่</p>
+        </div>
+        <button id="btnSound" class="sound-btn" onclick="toggleSound()">เสียง: เปิด</button>
+      </div>
+      <div id="statusBar" class="status-bar">
+        <span id="stageLabel">เตรียมพร้อม</span>
+        <span id="groupBadge">หมู่ 1</span>
+        <span id="timerPill" class="timer-pill">--:--</span>
+      </div>
+    </div>
+
+    <!-- หน้าจอ 1: ลงทะเบียนคู่บัดดี้พร้อมชื่อเล่น -->
+    <div id="screen-setup" class="screen active">
+      <div class="card">
+        <h2 class="card-title">ลงทะเบียนคู่บัดดี้เข้าสู่ระบบ</h2>
+        <p class="card-desc">
+          กรอกชื่อและชื่อเล่นของคู่หูให้ครบถ้วน เพื่อใช้ยืนยันตัวตนในภารกิจสื่อสารข้ามกลุ่มและสะสมคะแนนรายหมู่
+        </p>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="inpClass">ห้องเรียน</label>
+            <select id="inpClass" class="form-control">
+              <option value="ม.2/1">ม.2/1</option>
+              <option value="ม.2/2">ม.2/2</option>
+              <option value="ม.2/3">ม.2/3</option>
+              <option value="ม.2/4">ม.2/4</option>
+              <option value="ม.2/5">ม.2/5</option>
+              <option value="ม.2/6">ม.2/6</option>
+              <option value="ม.2/7">ม.2/7</option>
+              <option value="ม.2/8">ม.2/8</option>
+              <option value="ม.2/9">ม.2/9</option>
+              <option value="ม.2/10">ม.2/10</option>
+              <option value="ม.2/11">ม.2/11</option>
+              <option value="ม.2/12">ม.2/12</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inpGroup">หมู่ / กลุ่ม</label>
+            <select id="inpGroup" class="form-control">
+              <option value="หมู่ 1">หมู่ 1</option>
+              <option value="หมู่ 2">หมู่ 2</option>
+              <option value="หมู่ 3">หมู่ 3</option>
+              <option value="หมู่ 4">หมู่ 4</option>
+              <option value="หมู่ 5">หมู่ 5</option>
+              <option value="หมู่ 6">หมู่ 6</option>
+              <option value="หมู่ 7">หมู่ 7</option>
+              <option value="หมู่ 8">หมู่ 8</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="buddy-box">
+          <div class="buddy-title">บัดดี้คนที่ 1 (ผู้สั่งการรอบแรก)</div>
+          <div class="row-2">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="inpP1">ชื่อ-สกุล</label>
+              <input type="text" id="inpP1" class="form-control" placeholder="ด.ญ.กานดา ใจดี">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="inpNick1">ชื่อเล่น</label>
+              <input type="text" id="inpNick1" class="form-control" placeholder="เช่น ฟ้า">
+            </div>
+          </div>
+        </div>
+
+        <div class="buddy-box">
+          <div class="buddy-title">บัดดี้คนที่ 2 (หน่วยปฏิบัติการรอบแรก)</div>
+          <div class="row-2">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="inpP2">ชื่อ-สกุล</label>
+              <input type="text" id="inpP2" class="form-control" placeholder="ด.ญ.นภา รักเรียน">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="inpNick2">ชื่อเล่น</label>
+              <input type="text" id="inpNick2" class="form-control" placeholder="เช่น มาย">
+            </div>
+          </div>
+        </div>
+
+        <button id="btnStartGame" class="btn btn-primary" onclick="registerAndStart()">ลงทะเบียนและเริ่มภารกิจทันที</button>
+        <button class="btn btn-secondary" onclick="loadSetupLeaderboard()">ดูตารางคะแนนสะสมรายหมู่</button>
+      </div>
+
+      <div id="setupLeaderboardCard" class="card" style="display:none;">
+        <h3 class="card-title">ตารางคะแนนสะสมรายหมู่ (เรียลไทม์)</h3>
+        <div id="setupLbContent">กำลังโหลดข้อมูล...</div>
+      </div>
+    </div>
+
+    <!-- ภารกิจเคลื่อนไหวที่ 1: ถามชื่อเล่นเพื่อนต่างกลุ่ม 3 คน -->
+    <div id="screen-mv1" class="screen">
+      <div class="card">
+        <div class="movement-banner">
+          <div class="movement-badge">ภารกิจเคลื่อนไหวที่ 1 / 3</div>
+          <h2 class="movement-title">สื่อสารข้ามกลุ่ม: ถามชื่อเล่นเพื่อนต่างหมู่ 3 คน</h2>
+          <p style="margin:0; font-size:16px;">
+            ลุกเดินไปทักทายและถามชื่อเล่นเพื่อนที่อยู่ <strong>คนละหมู่กับตนเอง</strong> จำนวน 3 คน (ต้องสะกดตรงกับที่เพื่อนลงทะเบียนไว้ในระบบ)
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label for="friendNick1">ชื่อเล่นเพื่อนต่างกลุ่ม คนที่ 1</label>
+          <input type="text" id="friendNick1" class="form-control" placeholder="กรอกชื่อเล่นเพื่อนคนที่ 1">
+          <div id="fMsg1" class="verify-msg"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="friendNick2">ชื่อเล่นเพื่อนต่างกลุ่ม คนที่ 2</label>
+          <input type="text" id="friendNick2" class="form-control" placeholder="กรอกชื่อเล่นเพื่อนคนที่ 2">
+          <div id="fMsg2" class="verify-msg"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="friendNick3">ชื่อเล่นเพื่อนต่างกลุ่ม คนที่ 3</label>
+          <input type="text" id="friendNick3" class="form-control" placeholder="กรอกชื่อเล่นเพื่อนคนที่ 3">
+          <div id="fMsg3" class="verify-msg"></div>
+        </div>
+
+        <button id="btnVerifyFriends" class="btn btn-primary" onclick="verifyFriendNicknames()">ตรวจสอบชื่อเล่นเพื่อนต่างกลุ่ม</button>
+        <button id="btnPassMv1" class="btn btn-success" style="display:none; margin-top:10px;" onclick="initStage1()">ผ่านภารกิจ! เริ่มจับเวลาด่านที่ 1</button>
+      </div>
+    </div>
+
+    <!-- ด่านที่ 1: คัดของจำเป็น -->
+    <div id="screen-stage1" class="screen">
+      <div class="card">
+        <h2 class="card-title">ด่านที่ 1: คัดของลงเป้ 2 วัน 1 คืน</h2>
+        <p class="card-desc">
+          ปรึกษาคู่หูแล้วแตะเลือกสิ่งของที่ <strong>จำเป็น 6 ชิ้น</strong> โดยห้ามให้น้ำหนักเป้เกิน <strong>6.5 กก.</strong>
+        </p>
+
+        <div class="weight-panel">
+          <div class="weight-header">
+            <span>น้ำหนักเป้ปัจจุบัน</span>
+            <span id="weightText">0.0 / 6.5 กก. (เลือกแล้ว 0 ชิ้น)</span>
+          </div>
+          <div class="progress-bg" style="height:12px; margin:4px 0 0;">
+            <div id="weightBar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="stage1Grid" class="items-grid"></div>
+        <div id="stage1Feedback" class="feedback-box"></div>
+        <button id="btnSubmitS1" class="btn btn-primary" onclick="submitStage1()">ยืนยันรายการของในเป้</button>
+        <button id="btnNextS1" class="btn btn-success" style="display:none;" onclick="initMovement2()">ไปภารกิจเคลื่อนไหวที่ 2 (เขย่ามือถือ)</button>
+      </div>
+    </div>
+
+    <!-- ภารกิจเคลื่อนไหวที่ 2: เขย่ามือถือ -->
+    <div id="screen-mv2" class="screen">
+      <div class="card">
+        <div class="movement-banner">
+          <div class="movement-badge">ภารกิจเคลื่อนไหวที่ 2 / 3</div>
+          <h2 class="movement-title">สลับมือถือให้บัดดี้คนที่ 2 แล้วเขย่าปลดล็อก!</h2>
+          <p style="margin:0; font-size:16px;">
+            ส่งต่อมือถือให้คู่หูจับให้แน่น แล้วช่วยกันเชียร์ให้ <strong>เขย่ามือถือครบ 15 ครั้ง</strong> เพื่อกระชับเป้ก่อนจัดสมดุลน้ำหนัก
+          </p>
+        </div>
+
+        <div class="shake-meter-box">
+          <div style="font-size:16px; color:var(--muted);">จำนวนการเขย่าที่ตรวจจับได้</div>
+          <div id="shakeCounter" class="shake-count">0 / 15</div>
+          <div class="progress-bg">
+            <div id="shakeBar" class="progress-fill"></div>
+          </div>
+          <div id="shakeStatusText" style="font-size:15px; color:var(--muted);">กดปุ่มด้านล่างเพื่อเปิดเซ็นเซอร์ตรวจจับการเขย่า</div>
+        </div>
+
+        <button id="btnEnableShake" class="btn btn-accent" onclick="activateShakeSensor()">เปิดเซ็นเซอร์และเริ่มเขย่ามือถือ</button>
+
+        <!-- โหมดสำรองกรณีอุปกรณ์ไม่มีเซ็นเซอร์หรือเบราว์เซอร์บล็อก -->
+        <div id="shakeFallback" class="fallback-box">
+          <p style="margin:0 0 10px; font-size:15px; color:#1E3A8A;">
+            <strong>ไม่พบสัญญาณเซ็นเซอร์เขย่าบนอุปกรณ์นี้</strong><br>
+            ให้คู่หูย่ำเท้าอยู่กับที่พร้อมแตะปุ่มสลับจังหวะด้านล่างให้ครบ 15 ครั้งแทน
+          </p>
+          <button type="button" class="btn btn-primary" onclick="manualShakeTap()">แตะนับจังหวะเขย่า (+1)</button>
+        </div>
+
+        <button id="btnPassMv2" class="btn btn-success" style="display:none; margin-top:10px;" onclick="initStage2()">ปลดล็อกสำเร็จ! เริ่มจับเวลาด่านที่ 2</button>
+      </div>
+    </div>
+
+    <!-- ด่านที่ 2: จัดโซนสมดุลเป้ -->
+    <div id="screen-stage2" class="screen">
+      <div class="card">
+        <h2 class="card-title">ด่านที่ 2: จัดโซนสมดุลน้ำหนักเป้</h2>
+        <p class="card-desc">
+          แตะเลือก <strong>สิ่งของด้านบน</strong> แล้วแตะวางลงใน <strong>ชั้นของเป้</strong> ให้ถูกต้องตามหลักจุดศูนย์ถ่วง (แตะของในกล่องเพื่อนำออก)
+        </p>
+
+        <div id="stage2Pool" class="chip-pool"></div>
+
+        <div class="zone-box" onclick="placeInZone('top')">
+          <div class="zone-title">ชั้นบน / ช่องกระเป๋านอก (Top &amp; Pockets)</div>
+          <div class="zone-hint">ของที่ต้องหยิบใช้งานเร่งด่วนระหว่างเดินทางไกล</div>
+          <div id="zone-top" class="zone-items"></div>
+        </div>
+
+        <div class="zone-box" onclick="placeInZone('middle')">
+          <div class="zone-title">ชั้นกลางชิดแผ่นหลัง (Middle / Core)</div>
+          <div class="zone-hint">ของที่มีน้ำหนักมาก เพื่อรักษาสมดุลจุดศูนย์ถ่วงไม่ให้ปวดหลัง</div>
+          <div id="zone-middle" class="zone-items"></div>
+        </div>
+
+        <div class="zone-box" onclick="placeInZone('bottom')">
+          <div class="zone-title">ชั้นล่างสุดของเป้ (Bottom)</div>
+          <div class="zone-hint">ของน้ำหนักเบา ขนาดใหญ่ ใช้เมื่อถึงค่ายพักแรมตอนเย็น</div>
+          <div id="zone-bottom" class="zone-items"></div>
+        </div>
+
+        <div id="stage2Feedback" class="feedback-box"></div>
+        <button id="btnSubmitS2" class="btn btn-primary" onclick="submitStage2()">ตรวจการจัดสมดุลเป้</button>
+        <button id="btnNextS2" class="btn btn-success" style="display:none;" onclick="initMovement3()">ไปภารกิจเคลื่อนไหวที่ 3 (ออกเสียงภาษาอังกฤษ)</button>
+      </div>
+    </div>
+
+    <!-- ภารกิจเคลื่อนไหวที่ 3: ออกเสียงภาษาอังกฤษ -->
+    <div id="screen-mv3" class="screen">
+      <div class="card">
+        <div class="movement-banner">
+          <div class="movement-badge">ภารกิจเคลื่อนไหวที่ 3 / 3</div>
+          <h2 class="movement-title">ด่านรหัสเสียงภาษาอังกฤษ (Voice Check)</h2>
+          <p style="margin:0; font-size:16px;">
+            ให้คู่บัดดี้สลับกันกดปุ่มไมโครโฟนแล้ว <strong>ออกเสียงคำศัพท์ภาษาอังกฤษให้ถูกต้องทั้ง 3 คำ</strong> จึงจะปลดล็อกด่านสุดท้าย
+          </p>
+        </div>
+
+        <div id="wordDots" class="word-dots"></div>
+
+        <div class="word-card">
+          <div style="font-size:15px; color:var(--accent); font-weight:700;">คำศัพท์ที่ต้องออกเสียง</div>
+          <div id="voiceWordEn" class="word-en">cat</div>
+          <div id="voiceWordTh" class="word-th">คำอ่าน: แคท (แมว)</div>
+          <button type="button" class="btn btn-secondary" style="width:auto; padding:8px 18px; margin-top:0; font-size:16px;" onclick="speakSampleWord()">🔊 ฟังเสียงตัวอย่าง</button>
+        </div>
+
+        <button id="btnMic" class="mic-btn" onclick="startVoiceRecognition()">🎙️ กดแล้วพูดคำศัพท์ภาษาอังกฤษ</button>
+
+        <div id="heardBox" class="heard-box">กดปุ่มไมโครโฟนด้านบน แล้วพูดให้ชัดเจนใกล้ตัวเครื่อง</div>
+
+        <!-- โหมดสำรองกรณีเบราว์เซอร์ไม่รองรับไมโครโฟน หรือห้องเสียงดังมาก -->
+        <div id="voiceFallback" class="fallback-box">
+          <p id="voiceFallbackText" style="margin:0 0 10px; font-size:15px; color:#1E3A8A;">
+            หากไมโครโฟนใช้งานไม่ได้หรือเสียงรอบข้างดังเกินไป ให้ออกเสียงคำนี้ให้คู่หูฟังชัดๆ แล้วพิมพ์คำศัพท์เพื่อยืนยัน:
+          </p>
+          <div class="row-2">
+            <input type="text" id="inpVoiceFallback" class="form-control" placeholder="พิมพ์คำศัพท์ภาษาอังกฤษ">
+            <button type="button" class="btn btn-accent" onclick="submitVoiceFallback()">ยืนยันคำศัพท์</button>
+          </div>
+        </div>
+
+        <button id="btnPassMv3" class="btn btn-success" style="display:none; margin-top:12px;" onclick="initStage3()">ออกเสียงผ่านครบ 3 คำ! เริ่มด่านสุดท้าย</button>
+      </div>
+    </div>
+
+    <!-- ด่านที่ 3: วิกฤตระหว่างเดินทางไกล -->
+    <div id="screen-stage3" class="screen">
+      <div class="card">
+        <h2 class="card-title">ด่านที่ 3: วิกฤตระหว่างเดินทางไกล</h2>
+        <p id="s3Progress" class="card-desc">สถานการณ์ที่ 1 จาก 3 — ปรึกษาคู่หูแล้วเลือกคำตอบที่ถูกต้องที่สุด</p>
+
+        <div id="s3Scenario" class="scenario-box"></div>
+        <div id="s3Choices"></div>
+
+        <div id="stage3Feedback" class="feedback-box"></div>
+        <button id="btnNextS3" class="btn btn-success" style="display:none;" onclick="nextScenario()">สถานการณ์ถัดไป</button>
+      </div>
+    </div>
+
+    <!-- หน้าจอสรุปคะแนน -->
+    <div id="screen-result" class="screen">
+      <div class="total-banner">
+        <div style="font-size:17px; opacity:0.95;">ภารกิจเสร็จสมบูรณ์! คะแนนรวมของคู่บัดดี้</div>
+        <div id="resTotalScore" class="big-score">0 / 100</div>
+        <div id="resMeta" style="font-size:15px; margin-top:6px;"></div>
+      </div>
+
+      <div id="syncStatus" class="sync-status sync-loading">กำลังส่งคะแนนเข้าสู่ Google Sheets...</div>
+      <button id="btnRetrySync" class="btn btn-secondary" style="display:none; margin-bottom:12px;" onclick="sendScoreToAPI()">ส่งคะแนนเข้าสู่ระบบอีกครั้ง</button>
+
+      <div class="card">
+        <h3 class="card-title">รายละเอียดคะแนนแต่ละด่าน</h3>
+        <div class="score-summary-grid">
+          <div class="score-tile">
+            <div id="resS1" class="score-tile-val">0/30</div>
+            <div class="score-tile-label">ด่าน 1 คัดของจำเป็น</div>
+          </div>
+          <div class="score-tile">
+            <div id="resS2" class="score-tile-val">0/30</div>
+            <div class="score-tile-label">ด่าน 2 จัดโซนเป้</div>
+          </div>
+          <div class="score-tile">
+            <div id="resS3" class="score-tile-val">0/30</div>
+            <div class="score-tile-label">ด่าน 3 แก้วิกฤต</div>
+          </div>
+          <div class="score-tile">
+            <div id="resBonus" class="score-tile-val">+0</div>
+            <div class="score-tile-label">โบนัสความเร็ว</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">ตารางคะแนนสะสมรายหมู่</h3>
+        <div id="resultLbContent">กำลังอัปเดตตารางคะแนน...</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="resetForNewPair()">เริ่มเล่นรอบใหม่ (เปลี่ยนคู่บัดดี้)</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* ================= ตั้งค่า API Google Apps Script ================= */
+    const API_URL = "https://script.google.com/macros/s/AKfycbyKPeqOUdIDKGKTVSsfGSPi2YMz2a4b0KNGibVzitYFQ21RsPX8PmZEiPSwFZFXPbHphA/exec";
+
+    /* ================= ข้อมูลเนื้อหาเกม ================= */
+    const MAX_WEIGHT = 6.5;
+    const SHAKE_TARGET = 15;
+
+    const VOICE_WORDS = [
+      { word: "cat", read: "แคท (แมว)", accept: ["cat", "cats", "kat"] },
+      { word: "bat", read: "แบท (ค้างคาว / ไม้ตี)", accept: ["bat", "bats", "bad", "bet"] },
+      { word: "school", read: "สคูล (โรงเรียน)", accept: ["school", "schools", "cool"] }
+    ];
+
+    const STAGE1_ITEMS = [
+      { id: "uniform", name: "ชุดยุวกาชาดและชุดนอน", icon: "👕", weight: 1.5, essential: true, reason: "จำเป็นสำหรับกิจกรรมกลางวันและเปลี่ยนพักแรม" },
+      { id: "sleepingbag", name: "ถุงนอนและผ้าห่มบาง", icon: "🛌", weight: 1.2, essential: true, reason: "จำเป็นสำหรับค้างคืน 1 คืนเพื่อรักษาความอบอุ่น" },
+      { id: "waterfood", name: "ขวดน้ำดื่มและอาหารแห้ง", icon: "💧", weight: 1.1, essential: true, reason: "ป้องกันภาวะขาดน้ำและเติมพลังงานระหว่างเดิน" },
+      { id: "firstaid", name: "ชุดปฐมพยาบาลและยาประจำตัว", icon: "🩹", weight: 0.5, essential: true, reason: "หัวใจสำคัญของยุวกาชาด ใช้ดูแลบาดแผลเบื้องต้น" },
+      { id: "rainlight", name: "เสื้อกันฝนและไฟฉาย", icon: "🔦", weight: 0.5, essential: true, reason: "จำเป็นต่อความปลอดภัยเมื่อฝนตกหรือเดินทางกลางคืน" },
+      { id: "toiletries", name: "อุปกรณ์อาบน้ำและผ้าเช็ดตัว", icon: "🧴", weight: 0.4, essential: true, reason: "รักษาสุขอนามัยส่วนบุคคลระหว่างพักแรม" },
+      { id: "speaker", name: "ลำโพงบลูทูธขนาดใหญ่", icon: "🔊", weight: 1.8, essential: false, reason: "น้ำหนักมากเกินจำเป็นและรบกวนความสงบในค่าย" },
+      { id: "jewelry", name: "เครื่องประดับและของมีค่า", icon: "💍", weight: 0.2, essential: false, reason: "เสี่ยงสูญหายง่ายระหว่างทำกิจกรรมเดินทางไกล" },
+      { id: "hairdryer", name: "ไดร์เป่าผมไฟฟ้า", icon: "🔌", weight: 0.8, essential: false, reason: "ค่ายพักแรมไม่มีปลั๊กไฟส่วนบุคคลและเพิ่มน้ำหนักเป้" },
+      { id: "glassbottle", name: "ขวดแก้วน้ำอัดลม", icon: "🍾", weight: 1.0, essential: false, reason: "ขวดแก้วแตกหักง่าย เกิดอันตรายและหนักเกินจำเป็น" }
+    ];
+
+    const STAGE2_ITEMS = [
+      { id: "z_rain", name: "เสื้อกันฝนแบบพับ", zone: "top" },
+      { id: "z_flash", name: "ไฟฉายและนกหวีด", zone: "top" },
+      { id: "z_water", name: "ขวดน้ำดื่มสำรอง", zone: "middle" },
+      { id: "z_aid", name: "ชุดปฐมพยาบาลและอาหารแห้ง", zone: "middle" },
+      { id: "z_sleep", name: "ถุงนอน", zone: "bottom" },
+      { id: "z_clothes", name: "ชุดนอนและชุดลำลอง", zone: "bottom" }
+    ];
+
+    const STAGE3_SCENARIOS = [
+      {
+        text: "ระหว่างเดินเท้าเข้าฐาน เพื่อนร่วมหมู่สะดุดหินจนหัวเข่าถลอกและมีเลือดซึม คู่หูควรรีบหยิบอุปกรณ์ใดมาช่วยปฐมพยาบาลเบื้องต้น?",
+        choices: [
+          { text: "ชุดปฐมพยาบาล (น้ำเกลือล้างแผลและพลาสเตอร์)", correct: true },
+          { text: "ผ้าเช็ดตัวผืนใหญ่พันรอบขาไว้เฉยๆ", correct: false },
+          { text: "น้ำดื่มหวานจากขวดมาราดทำความสะอาดแผล", correct: false }
+        ],
+        explain: "ถูกต้อง! ยุวกาชาดต้องล้างแผลด้วยน้ำสะอาดหรือน้ำเกลือแล้วปิดแผลด้วยพลาสเตอร์จากชุดปฐมพยาบาลทันที"
+      },
+      {
+        text: "เหลือระยะทางอีก 1 กิโลเมตรจะถึงค่ายพักแรม ท้องฟ้ามืดครึ้มและฝนเริ่มตกลงมาอย่างรวดเร็ว อุปกรณ์ใดควรหยิบออกมาได้ภายใน 10 วินาทีโดยไม่ต้องรื้อทั้งเป้?",
+        choices: [
+          { text: "ถุงนอนที่เก็บไว้ก้นกระเป๋า", correct: false },
+          { text: "เสื้อกันฝนแบบพับที่จัดไว้ชั้นบนหรือช่องนอก", correct: true },
+          { text: "ชุดยุวกาชาดสำรองที่อยู่ด้านล่าง", correct: false }
+        ],
+        explain: "ถูกต้อง! การจัดเสื้อกันฝนไว้ชั้นบนสุดหรือช่องนอกช่วยให้หยิบใช้งานได้ทันทีและป้องกันสัมภาระด้านในเปียก"
+      },
+      {
+        text: "เวลา 19.30 น. ระหว่างเดินจากเต็นท์ไปยังลานกิจกรรมรอบกองไฟ ไฟฟ้าบางจุดดับและทางเดินค่อนข้างมืด คู่หูควรใช้อุปกรณ์คู่ใดเพื่อความปลอดภัย?",
+        choices: [
+          { text: "ไฟฉายส่องทางและนกหวีดสำหรับส่งสัญญาณฉุกเฉิน", correct: true },
+          { text: "เปิดลำโพงเพลงเสียงดังเพื่อให้เพื่อนได้ยิน", correct: false },
+          { text: "รีบวิ่งฝ่าความมืดไปคนเดียวโดยไม่รอคู่หู", correct: false }
+        ],
+        explain: "ถูกต้อง! การใช้ไฟฉาย พกนกหวีด และเดินเกาะกลุ่มกับคู่หูช่วยป้องกันอุบัติเหตุและพลัดหลงในเวลากลางคืน"
+      }
+    ];
+
+    /* ================= สถานะเกม ================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+    let timerInterval = null;
+    let stageTimeLeft = 0;
+    let totalElapsedSec = 0;
+
+    // สถานะเซ็นเซอร์เขย่า
+    let shakeCount = 0;
+    let shakeActive = false;
+    let motionDetected = false;
+    let lastShakeTime = 0;
+    let lastAcc = { x: null, y: null, z: null };
+    let sensorTimeout = null;
+
+    // สถานะเสียงพูดภาษาอังกฤษ
+    let voiceIndex = 0;
+    let voiceFailCount = 0;
+    let recognition = null;
+    let isListening = false;
+
+    let state = {
+      classroom: "ม.2/1",
+      groupName: "หมู่ 1",
+      player1: "",
+      nick1: "",
+      player2: "",
+      nick2: "",
+      selectedS1: [],
+      selectedChipId: null,
+      zonePlacement: { top: [], middle: [], bottom: [] },
+      s3Index: 0,
+      s3Answered: false,
+      scores: { s1: 0, s2: 0, s3: 0, bonus: 0, total: 0 },
+      lastPayload: null
+    };
+
+    /* ================= ฟังก์ชันเรียก API (Cross-Origin Safe) ================= */
+    async function callGasPost(payload) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        redirect: "follow"
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return await res.json();
+    }
+
+    async function callGasGet(query) {
+      const res = await fetch(API_URL + "?" + query, { method: "GET", redirect: "follow" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return await res.json();
+    }
+
+    /* ================= เสียง การสั่น และแจ้งเตือน ================= */
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("btnSound").textContent = soundEnabled ? "เสียง: เปิด" : "เสียง: ปิด";
+      showToast(soundEnabled ? "เปิดเสียงแจ้งเตือนแล้ว" : "ปิดเสียงแจ้งเตือนแล้ว", "info");
+    }
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === "ok") {
+          osc.frequency.setValueAtTime(660, now);
+          osc.frequency.setValueAtTime(880, now + 0.08);
+          gain.gain.setValueAtTime(0.12, now);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        } else if (type === "err") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          gain.gain.setValueAtTime(0.1, now);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else if (type === "tick") {
+          osc.frequency.setValueAtTime(520 + (shakeCount * 20), now);
+          gain.gain.setValueAtTime(0.08, now);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === "win") {
+          osc.frequency.setValueAtTime(523, now);
+          osc.frequency.setValueAtTime(659, now + 0.1);
+          osc.frequency.setValueAtTime(784, now + 0.2);
+          osc.frequency.setValueAtTime(1046, now + 0.3);
+          gain.gain.setValueAtTime(0.12, now);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        }
+      } catch (e) {}
+    }
+
+    function vibrateDevice(pattern) {
+      if (navigator.vibrate) navigator.vibrate(pattern);
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast show " + (type || "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.className = "toast"; }, 2800);
+    }
+
+    function showScreen(screenId) {
+      document.querySelectorAll(".screen").forEach(function (s) { s.classList.remove("active"); });
+      document.getElementById(screenId).classList.add("active");
+      window.scrollTo(0, 0);
+    }
+
+    /* ================= ตัวจับเวลา ================= */
+    function startStageTimer(seconds, onTimeout) {
+      stopStageTimer();
+      stageTimeLeft = seconds;
+      updateTimerDisplay();
+      timerInterval = setInterval(function () {
+        stageTimeLeft -= 1;
+        totalElapsedSec += 1;
+        updateTimerDisplay();
+        if (stageTimeLeft === 15) {
+          playTone("err");
+          vibrateDevice([100, 60, 100]);
+          showToast("เหลือเวลา 15 วินาที รีบตัดสินใจกับคู่หู!", "error");
+        }
+        if (stageTimeLeft <= 0) {
+          stopStageTimer();
+          showToast("หมดเวลาด่านนี้ ระบบตรวจคำตอบอัตโนมัติ", "error");
+          if (onTimeout) onTimeout();
+        }
+      }, 1000);
+    }
+
+    function stopStageTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      document.getElementById("timerPill").classList.remove("urgent");
+    }
+
+    function updateTimerDisplay() {
+      const min = Math.floor(Math.max(0, stageTimeLeft) / 60);
+      const sec = Math.max(0, stageTimeLeft) % 60;
+      const pill = document.getElementById("timerPill");
+      pill.textContent = (min < 10 ? "0" : "") + min + ":" + (sec < 10 ? "0" : "") + sec;
+      if (stageTimeLeft <= 15) pill.classList.add("urgent");
+      else pill.classList.remove("urgent");
+    }
+
+    /* ================= 1. ลงทะเบียนชื่อเล่น ================= */
+    async function registerAndStart() {
+      const p1 = document.getElementById("inpP1").value.trim();
+      const nick1 = document.getElementById("inpNick1").value.trim();
+      const p2 = document.getElementById("inpP2").value.trim();
+      const nick2 = document.getElementById("inpNick2").value.trim();
+
+      if (!p1 || !nick1 || !p2 || !nick2) {
+        playTone("err");
+        showToast("กรุณากรอกชื่อ-สกุล และชื่อเล่นของคู่บัดดี้ให้ครบทั้ง 2 คน", "error");
+        return;
+      }
+
+      state.classroom = document.getElementById("inpClass").value;
+      state.groupName = document.getElementById("inpGroup").value;
+      state.player1 = p1;
+      state.nick1 = nick1;
+      state.player2 = p2;
+      state.nick2 = nick2;
+      state.scores = { s1: 0, s2: 0, s3: 0, bonus: 0, total: 0 };
+      totalElapsedSec = 0;
+
+      const btn = document.getElementById("btnStartGame");
+      btn.disabled = true;
+      btn.textContent = "กำลังลงทะเบียนเข้าสู่ระบบ...";
+
+      try {
+        const res = await callGasPost({
+          action: "register",
+          classroom: state.classroom,
+          groupName: state.groupName,
+          player1: state.player1,
+          nick1: state.nick1,
+          player2: state.player2,
+          nick2: state.nick2
+        });
+
+        if (!res.success) throw new Error(res.message || "ลงทะเบียนไม่สำเร็จ");
+
+        document.getElementById("groupBadge").textContent = state.groupName + " (" + state.classroom + ")";
+        document.getElementById("statusBar").classList.add("active");
+        playTone("ok");
+        showToast("ลงทะเบียนสำเร็จ! เริ่มภารกิจเคลื่อนไหวที่ 1", "success");
+        initMovement1();
+      } catch (err) {
+        playTone("err");
+        showToast("เชื่อมต่อ API ไม่ได้: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "ลงทะเบียนและเริ่มภารกิจทันที";
+      }
+    }
+
+    /* ================= ภารกิจเคลื่อนไหวที่ 1: ถามชื่อเล่นเพื่อนต่างกลุ่ม 3 คน ================= */
+    function initMovement1() {
+      stopStageTimer();
+      document.getElementById("stageLabel").textContent = "ภารกิจเคลื่อนไหว 1";
+      document.getElementById("timerPill").textContent = "ไม่มีเวลา";
+      ["friendNick1", "friendNick2", "friendNick3"].forEach(function (id) {
+        document.getElementById(id).value = "";
+        document.getElementById(id).disabled = false;
+      });
+      ["fMsg1", "fMsg2", "fMsg3"].forEach(function (id) {
+        document.getElementById(id).textContent = "";
+        document.getElementById(id).className = "verify-msg";
+      });
+      document.getElementById("btnVerifyFriends").style.display = "block";
+      document.getElementById("btnPassMv1").style.display = "none";
+      showScreen("screen-mv1");
+    }
+
+    async function verifyFriendNicknames() {
+      const n1 = document.getElementById("friendNick1").value.trim();
+      const n2 = document.getElementById("friendNick2").value.trim();
+      const n3 = document.getElementById("friendNick3").value.trim();
+
+      if (!n1 || !n2 || !n3) {
+        playTone("err");
+        showToast("กรุณากรอกชื่อเล่นเพื่อนต่างกลุ่มให้ครบทั้ง 3 ช่อง", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btnVerifyFriends");
+      btn.disabled = true;
+      btn.textContent = "กำลังตรวจสอบกับฐานข้อมูล...";
+
+      try {
+        const res = await callGasPost({
+          action: "verifyNicknames",
+          classroom: state.classroom,
+          myGroup: state.groupName,
+          nicknames: [n1, n2, n3]
+        });
+
+        if (res.details && res.details.length === 3) {
+          res.details.forEach(function (item, i) {
+            const msgEl = document.getElementById("fMsg" + (i + 1));
+            msgEl.textContent = (item.status === "ok" ? "✅ " : "❌ ") + item.text;
+            msgEl.className = "verify-msg " + (item.status === "ok" ? "verify-ok" : "verify-err");
+          });
+        }
+
+        if (res.passed) {
+          playTone("win");
+          vibrateDevice([80, 50, 120]);
+          showToast(res.message, "success");
+          ["friendNick1", "friendNick2", "friendNick3"].forEach(function (id) {
+            document.getElementById(id).disabled = true;
+          });
+          btn.style.display = "none";
+          document.getElementById("btnPassMv1").style.display = "block";
+        } else {
+          playTone("err");
+          vibrateDevice(100);
+          showToast(res.message || "ตรวจสอบไม่ผ่าน กรุณาแก้ไข", "error");
+        }
+      } catch (err) {
+        playTone("err");
+        showToast("ตรวจสอบไม่สำเร็จ: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "ตรวจสอบชื่อเล่นเพื่อนต่างกลุ่ม";
+      }
+    }
+
+    /* ================= ด่านที่ 1: คัดของจำเป็น ================= */
+    function initStage1() {
+      state.selectedS1 = [];
+      document.getElementById("stageLabel").textContent = "ด่านที่ 1/3 (คัดของ)";
+      document.getElementById("stage1Feedback").className = "feedback-box";
+      document.getElementById("btnSubmitS1").style.display = "block";
+      document.getElementById("btnNextS1").style.display = "none";
+      renderStage1Grid();
+      updateWeightUI();
+      showScreen("screen-stage1");
+      startStageTimer(90, submitStage1);
+    }
+
+    function renderStage1Grid() {
+      const grid = document.getElementById("stage1Grid");
+      grid.innerHTML = "";
+      STAGE1_ITEMS.forEach(function (item) {
+        const isSel = state.selectedS1.indexOf(item.id) !== -1;
+        const div = document.createElement("div");
+        div.className = "item-card" + (isSel ? " selected" : "");
+        div.onclick = function () { toggleStage1Item(item.id); };
+        div.innerHTML =
+          "<div class='item-icon'>" + item.icon + "</div>" +
+          "<div class='item-name'>" + item.name + "</div>" +
+          "<div class='item-weight'>" + item.weight.toFixed(1) + " กก.</div>";
+        grid.appendChild(div);
+      });
+    }
+
+    function toggleStage1Item(itemId) {
+      if (document.getElementById("btnNextS1").style.display === "block") return;
+      const idx = state.selectedS1.indexOf(itemId);
+      if (idx === -1) {
+        const target = STAGE1_ITEMS.find(function (x) { return x.id === itemId; });
+        if (calcSelectedWeight() + target.weight > MAX_WEIGHT + 0.001) {
+          playTone("err");
+          vibrateDevice(100);
+          showToast("น้ำหนักเกิน 6.5 กก.! กรุณานำของที่ไม่จำเป็นออกก่อน", "error");
+          return;
+        }
+        state.selectedS1.push(itemId);
+        playTone("ok");
+      } else {
+        state.selectedS1.splice(idx, 1);
+      }
+      renderStage1Grid();
+      updateWeightUI();
+    }
+
+    function calcSelectedWeight() {
+      let sum = 0;
+      state.selectedS1.forEach(function (id) {
+        const item = STAGE1_ITEMS.find(function (x) { return x.id === id; });
+        if (item) sum += item.weight;
+      });
+      return Math.round(sum * 10) / 10;
+    }
+
+    function updateWeightUI() {
+      const w = calcSelectedWeight();
+      const pct = Math.min(100, Math.round((w / MAX_WEIGHT) * 100));
+      document.getElementById("weightText").textContent =
+        w.toFixed(1) + " / " + MAX_WEIGHT.toFixed(1) + " กก. (เลือกแล้ว " + state.selectedS1.length + " ชิ้น)";
+      const bar = document.getElementById("weightBar");
+      bar.style.width = pct + "%";
+      bar.style.backgroundColor = pct > 85 ? "#D97706" : "#15803D";
+    }
+
+    function submitStage1() {
+      stopStageTimer();
+      let score = 0;
+      let correctCount = 0;
+      let wrongNames = [];
+
+      state.selectedS1.forEach(function (id) {
+        const item = STAGE1_ITEMS.find(function (x) { return x.id === id; });
+        if (item.essential) {
+          score += 5;
+          correctCount += 1;
+        } else {
+          score -= 5;
+          wrongNames.push(item.name + " (" + item.reason + ")");
+        }
+      });
+
+      score = Math.max(0, Math.min(30, score));
+      state.scores.s1 = score;
+
+      const fb = document.getElementById("stage1Feedback");
+      let html = "<strong>สรุปผลด่านที่ 1: ได้ " + score + " / 30 คะแนน</strong><br>" +
+        "เลือกของจำเป็นได้ครบ " + correctCount + " จาก 6 ชิ้น";
+      if (wrongNames.length > 0) {
+        html += "<br><span style='color:#DC2626;'>ข้อควรระวัง: " + wrongNames.join(", ") + "</span>";
+      } else if (correctCount === 6) {
+        html += "<br>ยอดเยี่ยมมาก! จัดของจำเป็นครบถ้วนและคุมน้ำหนักเป้ได้ตามเกณฑ์";
+      }
+      fb.innerHTML = html;
+      fb.classList.add("active");
+
+      document.getElementById("btnSubmitS1").style.display = "none";
+      document.getElementById("btnNextS1").style.display = "block";
+      playTone(score >= 25 ? "ok" : "err");
+    }
+
+    /* ================= ภารกิจเคลื่อนไหวที่ 2: เขย่ามือถือ ================= */
+    function initMovement2() {
+      stopStageTimer();
+      cleanupShakeSensor();
+      shakeCount = 0;
+      shakeActive = false;
+      motionDetected = false;
+      lastAcc = { x: null, y: null, z: null };
+
+      document.getElementById("stageLabel").textContent = "ภารกิจเคลื่อนไหว 2";
+      document.getElementById("timerPill").textContent = "เขย่ามือถือ";
+      document.getElementById("shakeCounter").textContent = "0 / " + SHAKE_TARGET;
+      document.getElementById("shakeBar").style.width = "0%";
+      document.getElementById("shakeStatusText").textContent = "กดปุ่มด้านล่างเพื่อเปิดเซ็นเซอร์ตรวจจับการเขย่า";
+      document.getElementById("btnEnableShake").style.display = "block";
+      document.getElementById("btnEnableShake").disabled = false;
+      document.getElementById("shakeFallback").style.display = "none";
+      document.getElementById("btnPassMv2").style.display = "none";
+      showScreen("screen-mv2");
+    }
+
+    async function activateShakeSensor() {
+      const btn = document.getElementById("btnEnableShake");
+      const statusText = document.getElementById("shakeStatusText");
+
+      try {
+        if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+          const permission = await DeviceMotionEvent.requestPermission();
+          if (permission !== "granted") {
+            showToast("ไม่ได้รับอนุญาตใช้เซ็นเซอร์ เปลี่ยนเป็นโหมดแตะสลับแทน", "info");
+            enableShakeFallback();
+            return;
+          }
+        }
+
+        if (typeof window.DeviceMotionEvent === "undefined") {
+          enableShakeFallback();
+          return;
+        }
+
+        shakeActive = true;
+        btn.style.display = "none";
+        statusText.textContent = "เซ็นเซอร์พร้อมแล้ว! เขย่ามือถือขึ้น-ลงแรงๆ ได้เลย";
+        window.addEventListener("devicemotion", handleDeviceMotion);
+        showToast("เริ่มเขย่ามือถือให้ครบ 15 ครั้งได้เลย!", "info");
+
+        // หากภายใน 4 วินาทีไม่มีสัญญาณจากเซ็นเซอร์ (เช่น เปิดบนคอมพิวเตอร์) ให้เปิดโหมดสำรองอัตโนมัติ
+        clearTimeout(sensorTimeout);
+        sensorTimeout = setTimeout(function () {
+          if (!motionDetected && shakeCount < SHAKE_TARGET) {
+            enableShakeFallback();
+          }
+        }, 4000);
+      } catch (err) {
+        enableShakeFallback();
+      }
+    }
+
+    function handleDeviceMotion(event) {
+      if (!shakeActive) return;
+      const acc = event.accelerationIncludingGravity || event.acceleration;
+      if (!acc || (acc.x === null && acc.y === null && acc.z === null)) return;
+
+      motionDetected = true;
+      if (lastAcc.x !== null) {
+        const delta = Math.abs(acc.x - lastAcc.x) + Math.abs(acc.y - lastAcc.y) + Math.abs(acc.z - lastAcc.z);
+        const now = Date.now();
+        if (delta > 16 && (now - lastShakeTime) > 220) {
+          lastShakeTime = now;
+          incrementShake();
+        }
+      }
+      lastAcc = { x: acc.x, y: acc.y, z: acc.z };
+    }
+
+    function enableShakeFallback() {
+      document.getElementById("btnEnableShake").style.display = "none";
+      document.getElementById("shakeFallback").style.display = "block";
+      document.getElementById("shakeStatusText").textContent = "สลับมาใช้โหมดแตะนับจังหวะ (คู่หูย่ำเท้าประกอบไปด้วย)";
+    }
+
+    function manualShakeTap() {
+      if (shakeCount >= SHAKE_TARGET) return;
+      incrementShake();
+    }
+
+    function incrementShake() {
+      shakeCount += 1;
+      const pct = Math.min(100, Math.round((shakeCount / SHAKE_TARGET) * 100));
+      document.getElementById("shakeCounter").textContent = shakeCount + " / " + SHAKE_TARGET;
+      document.getElementById("shakeBar").style.width = pct + "%";
+      playTone("tick");
+      vibrateDevice(35);
+
+      if (shakeCount >= SHAKE_TARGET) {
+        cleanupShakeSensor();
+        document.getElementById("shakeFallback").style.display = "none";
+        document.getElementById("shakeStatusText").textContent = "เขย่าครบ 15 ครั้งเรียบร้อยแล้ว! ปลดล็อกด่านที่ 2";
+        document.getElementById("btnPassMv2").style.display = "block";
+        playTone("win");
+        vibrateDevice([100, 60, 150]);
+        showToast("ภารกิจเขย่ามือถือสำเร็จ!", "success");
+      }
+    }
+
+    function cleanupShakeSensor() {
+      shakeActive = false;
+      clearTimeout(sensorTimeout);
+      window.removeEventListener("devicemotion", handleDeviceMotion);
+    }
+
+    /* ================= ด่านที่ 2: จัดโซนสมดุลเป้ ================= */
+    function initStage2() {
+      cleanupShakeSensor();
+      state.selectedChipId = null;
+      state.zonePlacement = { top: [], middle: [], bottom: [] };
+      document.getElementById("stageLabel").textContent = "ด่านที่ 2/3 (จัดโซนเป้)";
+      document.getElementById("stage2Feedback").className = "feedback-box";
+      document.getElementById("btnSubmitS2").style.display = "block";
+      document.getElementById("btnNextS2").style.display = "none";
+      renderStage2();
+      showScreen("screen-stage2");
+      startStageTimer(120, submitStage2);
+    }
+
+    function renderStage2() {
+      const placedIds = [].concat(
+        state.zonePlacement.top,
+        state.zonePlacement.middle,
+        state.zonePlacement.bottom
+      );
+      const pool = document.getElementById("stage2Pool");
+      pool.innerHTML = "";
+
+      const remaining = STAGE2_ITEMS.filter(function (item) {
+        return placedIds.indexOf(item.id) === -1;
+      });
+
+      if (remaining.length === 0) {
+        pool.innerHTML = "<span style='color:#15803D; font-weight:700;'>จัดวางสิ่งของครบทั้ง 6 ชิ้นแล้ว กดปุ่มตรวจคำตอบได้เลย!</span>";
+      } else {
+        remaining.forEach(function (item) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "item-chip" + (state.selectedChipId === item.id ? " active-chip" : "");
+          btn.textContent = item.name;
+          btn.onclick = function () {
+            if (document.getElementById("btnNextS2").style.display === "block") return;
+            state.selectedChipId = (state.selectedChipId === item.id) ? null : item.id;
+            renderStage2();
+          };
+          pool.appendChild(btn);
+        });
+      }
+
+      ["top", "middle", "bottom"].forEach(function (zoneKey) {
+        const container = document.getElementById("zone-" + zoneKey);
+        container.innerHTML = "";
+        if (state.selectedChipId) container.parentElement.classList.add("highlight-zone");
+        else container.parentElement.classList.remove("highlight-zone");
+
+        state.zonePlacement[zoneKey].forEach(function (itemId) {
+          const item = STAGE2_ITEMS.find(function (x) { return x.id === itemId; });
+          const tag = document.createElement("span");
+          tag.className = "placed-chip";
+          tag.textContent = item.name + " ✕";
+          tag.onclick = function (e) {
+            e.stopPropagation();
+            if (document.getElementById("btnNextS2").style.display === "block") return;
+            state.zonePlacement[zoneKey] = state.zonePlacement[zoneKey].filter(function (id) { return id !== itemId; });
+            renderStage2();
+          };
+          container.appendChild(tag);
+        });
+      });
+    }
+
+    function placeInZone(zoneKey) {
+      if (document.getElementById("btnNextS2").style.display === "block") return;
+      if (!state.selectedChipId) {
+        showToast("กรุณาแตะเลือกชื่อสิ่งของด้านบนก่อน แล้วค่อยแตะกล่องชั้นของเป้", "info");
+        return;
+      }
+      state.zonePlacement[zoneKey].push(state.selectedChipId);
+      state.selectedChipId = null;
+      playTone("ok");
+      renderStage2();
+    }
+
+    function submitStage2() {
+      stopStageTimer();
+      let correct = 0;
+      ["top", "middle", "bottom"].forEach(function (zoneKey) {
+        state.zonePlacement[zoneKey].forEach(function (itemId) {
+          const item = STAGE2_ITEMS.find(function (x) { return x.id === itemId; });
+          if (item && item.zone === zoneKey) correct += 1;
+        });
+      });
+
+      const score = correct * 5;
+      state.scores.s2 = score;
+
+      const fb = document.getElementById("stage2Feedback");
+      fb.innerHTML =
+        "<strong>สรุปผลด่านที่ 2: ได้ " + score + " / 30 คะแนน (จัดถูก " + correct + "/6 ชิ้น)</strong><br>" +
+        "• <strong>ชั้นบน:</strong> เสื้อกันฝน, ไฟฉายและนกหวีด (หยิบฉุกเฉินเร็ว)<br>" +
+        "• <strong>ชั้นกลางชิดหลัง:</strong> ขวดน้ำดื่มสำรอง, ชุดปฐมพยาบาลและอาหารแห้ง (ของหนักชิดตัว)<br>" +
+        "• <strong>ชั้นล่าง:</strong> ถุงนอน, ชุดนอน (เบาและใช้เมื่อถึงค่าย)";
+      fb.classList.add("active");
+
+      document.getElementById("btnSubmitS2").style.display = "none";
+      document.getElementById("btnNextS2").style.display = "block";
+      playTone(score >= 25 ? "ok" : "err");
+    }
+
+    /* ================= ภารกิจเคลื่อนไหวที่ 3: ออกเสียงภาษาอังกฤษ ================= */
+    function initMovement3() {
+      stopStageTimer();
+      voiceIndex = 0;
+      voiceFailCount = 0;
+      isListening = false;
+
+      document.getElementById("stageLabel").textContent = "ภารกิจเคลื่อนไหว 3";
+      document.getElementById("timerPill").textContent = "ออกเสียง EN";
+      document.getElementById("btnPassMv3").style.display = "none";
+      document.getElementById("btnMic").style.display = "block";
+      document.getElementById("voiceFallback").style.display = "none";
+
+      renderVoiceStep();
+      showScreen("screen-mv3");
+
+      // ตรวจสอบว่ารองรับ Web Speech API หรือไม่
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        document.getElementById("heardBox").innerHTML =
+          "<span style='color:#DC2626;'>เบราว์เซอร์นี้ไม่รองรับการตรวจเสียงอัตโนมัติ (แนะนำเปิดผ่าน Chrome หรือ Safari)</span>";
+        document.getElementById("voiceFallback").style.display = "block";
+      }
+    }
+
+    function renderVoiceStep() {
+      const dotsEl = document.getElementById("wordDots");
+      dotsEl.innerHTML = "";
+      VOICE_WORDS.forEach(function (item, idx) {
+        const span = document.createElement("span");
+        span.className = "word-dot " + (idx < voiceIndex ? "done" : (idx === voiceIndex ? "current" : ""));
+        span.textContent = (idx < voiceIndex ? "✓ " : "") + item.word;
+        dotsEl.appendChild(span);
+      });
+
+      if (voiceIndex >= VOICE_WORDS.length) {
+        document.getElementById("voiceWordEn").textContent = "PERFECT!";
+        document.getElementById("voiceWordTh").textContent = "ออกเสียงถูกต้องครบทั้ง 3 คำเรียบร้อยแล้ว";
+        document.getElementById("btnMic").style.display = "none";
+        document.getElementById("voiceFallback").style.display = "none";
+        document.getElementById("btnPassMv3").style.display = "block";
+        playTone("win");
+        vibrateDevice([80, 50, 140]);
+        return;
+      }
+
+      const current = VOICE_WORDS[voiceIndex];
+      document.getElementById("voiceWordEn").textContent = current.word;
+      document.getElementById("voiceWordTh").textContent = "คำอ่าน: " + current.read;
+      document.getElementById("heardBox").textContent = "กดปุ่มไมโครโฟนด้านบน แล้วออกเสียงคำว่า \"" + current.word + "\"";
+      document.getElementById("inpVoiceFallback").value = "";
+    }
+
+    function speakSampleWord() {
+      if (voiceIndex >= VOICE_WORDS.length) return;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(VOICE_WORDS[voiceIndex].word);
+        utter.lang = "en-US";
+        utter.rate = 0.85;
+        window.speechSynthesis.speak(utter);
+      } else {
+        showToast("อุปกรณ์ไม่รองรับเสียงสังเคราะห์", "info");
+      }
+    }
+
+    function startVoiceRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast("เบราว์เซอร์ไม่รองรับไมโครโฟน กรุณาใช้ช่องยืนยันด้านล่าง", "error");
+        document.getElementById("voiceFallback").style.display = "block";
+        return;
+      }
+
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      try {
+        recognition = new SpeechRecognition();
+        recognition.lang = "en-US";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 5;
+
+        const micBtn = document.getElementById("btnMic");
+        const heardBox = document.getElementById("heardBox");
+
+        recognition.onstart = function () {
+          isListening = true;
+          micBtn.classList.add("listening");
+          micBtn.textContent = "🔴 กำลังฟังเสียง... พูดได้เลย!";
+          heardBox.textContent = "กำลังรับฟังเสียงภาษาอังกฤษ...";
+        };
+
+        recognition.onresult = function (event) {
+          const results = event.results[0];
+          const transcripts = [];
+          for (let i = 0; i < results.length; i++) {
+            transcripts.push(results[i].transcript.trim().toLowerCase());
+          }
+          checkSpokenWord(transcripts);
+        };
+
+        recognition.onerror = function (event) {
+          isListening = false;
+          micBtn.classList.remove("listening");
+          micBtn.textContent = "🎙️ กดแล้วพูดคำศัพท์ภาษาอังกฤษ";
+          voiceFailCount += 1;
+          heardBox.innerHTML = "<span style='color:#DC2626;'>ไม่ได้ยินเสียงหรือไม่ได้รับสิทธิ์ไมโครโฟน (" + event.error + ") กรุณาลองใหม่</span>";
+          if (voiceFailCount >= 2) {
+            document.getElementById("voiceFallback").style.display = "block";
+          }
+        };
+
+        recognition.onend = function () {
+          isListening = false;
+          micBtn.classList.remove("listening");
+          micBtn.textContent = "🎙️ กดแล้วพูดคำศัพท์ภาษาอังกฤษ";
+        };
+
+        recognition.start();
+      } catch (err) {
+        showToast("เปิดไมโครโฟนไม่สำเร็จ กรุณาใช้ช่องยืนยันด้านล่าง", "error");
+        document.getElementById("voiceFallback").style.display = "block";
+      }
+    }
+
+    function checkSpokenWord(transcripts) {
+      const target = VOICE_WORDS[voiceIndex];
+      const primaryHeard = transcripts[0] || "";
+      const matched = transcripts.some(function (phrase) {
+        const tokens = phrase.replace(/[^a-z\s]/g, "").split(/\s+/);
+        return target.accept.some(function (accWord) {
+          return tokens.indexOf(accWord) !== -1 || phrase === accWord;
+        });
+      });
+
+      const heardBox = document.getElementById("heardBox");
+      if (matched) {
+        playTone("ok");
+        vibrateDevice(70);
+        heardBox.innerHTML = "<span style='color:#15803D; font-weight:700;'>✅ ถูกต้อง! ระบบได้ยินคำว่า \"" + escapeHtml(primaryHeard) + "\"</span>";
+        showToast("ออกเสียงคำว่า " + target.word + " ถูกต้อง!", "success");
+        voiceFailCount = 0;
+        voiceIndex += 1;
+        setTimeout(renderVoiceStep, 750);
+      } else {
+        playTone("err");
+        vibrateDevice([60, 40, 60]);
+        voiceFailCount += 1;
+        heardBox.innerHTML = "<span style='color:#DC2626;'>❌ ระบบได้ยินว่า \"" + escapeHtml(primaryHeard) + "\" กรุณาลองพูดคำว่า <strong>" + target.word + "</strong> อีกครั้ง</span>";
+        if (voiceFailCount >= 3) {
+          document.getElementById("voiceFallback").style.display = "block";
+        }
+      }
+    }
+
+    function submitVoiceFallback() {
+      if (voiceIndex >= VOICE_WORDS.length) return;
+      const val = document.getElementById("inpVoiceFallback").value.trim().toLowerCase();
+      const target = VOICE_WORDS[voiceIndex];
+      if (val === target.word) {
+        playTone("ok");
+        showToast("ยืนยันคำศัพท์ " + target.word + " สำเร็จ!", "success");
+        voiceFailCount = 0;
+        voiceIndex += 1;
+        renderVoiceStep();
+      } else {
+        playTone("err");
+        showToast("สะกดยังไม่ตรงกับคำว่า " + target.word, "error");
+      }
+    }
+
+    /* ================= ด่านที่ 3: วิกฤตระหว่างทาง ================= */
+    function initStage3() {
+      state.s3Index = 0;
+      state.scores.s3 = 0;
+      document.getElementById("stageLabel").textContent = "ด่านที่ 3/3 (แก้วิกฤต)";
+      showScreen("screen-stage3");
+      renderScenario();
+      startStageTimer(90, finishGame);
+    }
+
+    function renderScenario() {
+      state.s3Answered = false;
+      const sc = STAGE3_SCENARIOS[state.s3Index];
+      document.getElementById("s3Progress").textContent =
+        "สถานการณ์ที่ " + (state.s3Index + 1) + " จาก " + STAGE3_SCENARIOS.length + " — ปรึกษาคู่หูแล้วเลือกคำตอบที่ถูกต้อง";
+      document.getElementById("s3Scenario").textContent = sc.text;
+      document.getElementById("stage3Feedback").className = "feedback-box";
+      document.getElementById("btnNextS3").style.display = "none";
+
+      const box = document.getElementById("s3Choices");
+      box.innerHTML = "";
+      sc.choices.forEach(function (choice, idx) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.textContent = (idx + 1) + ". " + choice.text;
+        btn.onclick = function () { answerScenario(btn, choice.correct, sc.explain); };
+        box.appendChild(btn);
+      });
+    }
+
+    function answerScenario(btnEl, isCorrect, explain) {
+      if (state.s3Answered) return;
+      state.s3Answered = true;
+
+      if (isCorrect) {
+        state.scores.s3 += 10;
+        btnEl.classList.add("correct");
+        playTone("ok");
+        vibrateDevice(60);
+      } else {
+        btnEl.classList.add("wrong");
+        playTone("err");
+        vibrateDevice([80, 50, 80]);
+      }
+
+      const fb = document.getElementById("stage3Feedback");
+      fb.innerHTML = "<strong>" + (isCorrect ? "ตอบถูกต้อง! (+10 คะแนน)" : "ยังไม่ถูกต้อง (0 คะแนน)") + "</strong><br>" + explain;
+      fb.classList.add("active");
+
+      const nextBtn = document.getElementById("btnNextS3");
+      nextBtn.textContent = (state.s3Index < STAGE3_SCENARIOS.length - 1) ? "ไปสถานการณ์ถัดไป" : "สรุปผลและส่งคะแนนรายหมู่";
+      nextBtn.style.display = "block";
+    }
+
+    function nextScenario() {
+      if (state.s3Index < STAGE3_SCENARIOS.length - 1) {
+        state.s3Index += 1;
+        renderScenario();
+      } else {
+        finishGame();
+      }
+    }
+
+    /* ================= สรุปคะแนนและส่งเข้า API ================= */
+    function finishGame() {
+      stopStageTimer();
+      document.getElementById("statusBar").classList.remove("active");
+
+      let bonus = 0;
+      if (totalElapsedSec <= 300) bonus = 10;
+      else if (totalElapsedSec <= 450) bonus = 5;
+
+      state.scores.bonus = bonus;
+      state.scores.total = state.scores.s1 + state.scores.s2 + state.scores.s3 + bonus;
+
+      document.getElementById("resTotalScore").textContent = state.scores.total + " / 100";
+      document.getElementById("resMeta").textContent =
+        state.groupName + " (" + state.classroom + ") • " + state.nick1 + " และ " + state.nick2 +
+        " • เวลาเล่น 3 ด่าน " + totalElapsedSec + " วินาที";
+
+      document.getElementById("resS1").textContent = state.scores.s1 + "/30";
+      document.getElementById("resS2").textContent = state.scores.s2 + "/30";
+      document.getElementById("resS3").textContent = state.scores.s3 + "/30";
+      document.getElementById("resBonus").textContent = "+" + state.scores.bonus;
+
+      state.lastPayload = {
+        action: "submitScore",
+        classroom: state.classroom,
+        groupName: state.groupName,
+        player1: state.player1,
+        nick1: state.nick1,
+        player2: state.player2,
+        nick2: state.nick2,
+        s1: state.scores.s1,
+        s2: state.scores.s2,
+        s3: state.scores.s3,
+        bonus: state.scores.bonus,
+        total: state.scores.total,
+        elapsedSec: totalElapsedSec
+      };
+
+      playTone("win");
+      vibrateDevice([100, 60, 150]);
+      showScreen("screen-result");
+      sendScoreToAPI();
+    }
+
+    async function sendScoreToAPI() {
+      const statusEl = document.getElementById("syncStatus");
+      const retryBtn = document.getElementById("btnRetrySync");
+      statusEl.className = "sync-status sync-loading";
+      statusEl.textContent = "กำลังบันทึกคะแนนเข้าสู่ Google Sheets...";
+      retryBtn.style.display = "none";
+
+      try {
+        const res = await callGasPost(state.lastPayload);
+        if (res && res.success) {
+          statusEl.className = "sync-status sync-ok";
+          statusEl.textContent = res.message;
+          showToast("บันทึกคะแนนสะสมรายหมู่เรียบร้อยแล้ว!", "success");
+          renderLeaderboardTable("resultLbContent", res.leaderboard);
+        } else {
+          throw new Error((res && res.message) ? res.message : "บันทึกไม่สำเร็จ");
+        }
+      } catch (err) {
+        statusEl.className = "sync-status sync-err";
+        statusEl.textContent = "เชื่อมต่อไม่สำเร็จ (" + err.message + ") กรุณากดส่งอีกครั้ง";
+        retryBtn.style.display = "block";
+      }
+    }
+
+    async function loadSetupLeaderboard() {
+      const card = document.getElementById("setupLeaderboardCard");
+      card.style.display = "block";
+      document.getElementById("setupLbContent").textContent = "กำลังดึงข้อมูลคะแนนสะสมรายหมู่...";
+      try {
+        const res = await callGasGet("action=leaderboard");
+        if (res && res.success) {
+          renderLeaderboardTable("setupLbContent", res.leaderboard);
+        } else {
+          throw new Error(res ? res.message : "โหลดไม่สำเร็จ");
+        }
+      } catch (err) {
+        document.getElementById("setupLbContent").textContent = "ไม่สามารถดึงข้อมูลได้: " + err.message;
+      }
+    }
+
+    function renderLeaderboardTable(targetId, data) {
+      const el = document.getElementById(targetId);
+      if (!data || !data.groups || data.groups.length === 0) {
+        el.innerHTML = "<p style='color:#4B5563; margin:6px 0;'>ยังไม่มีบันทึกคะแนนในระบบ มาเป็นคู่แรกของวันนี้กันเลย!</p>";
+        return;
+      }
+
+      let html = "<div style='font-size:15px; color:#4B5563; margin-bottom:6px;'>จำนวนคู่ที่ส่งคะแนนแล้วทั้งหมด " + data.totalPairs + " คู่</div>";
+      html += "<table class='lb-table'><thead><tr>" +
+        "<th>อันดับ</th><th>หมู่</th><th class='num'>จำนวนคู่</th><th class='num'>คะแนนรวม</th>" +
+        "</tr></thead><tbody>";
+
+      data.groups.forEach(function (g, idx) {
+        const cls = idx === 0 ? " class='rank-1'" : "";
+        html += "<tr" + cls + ">" +
+          "<td>" + (idx + 1) + "</td>" +
+          "<td>" + escapeHtml(g.groupName) + "</td>" +
+          "<td class='num'>" + g.pairCount + "</td>" +
+          "<td class='num'>" + g.totalPoints + "</td>" +
+          "</tr>";
+      });
+
+      html += "</tbody></table>";
+      el.innerHTML = html;
+    }
+
+    function resetForNewPair() {
+      ["inpP1", "inpNick1", "inpP2", "inpNick2"].forEach(function (id) {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("setupLeaderboardCard").style.display = "none";
+      showScreen("screen-setup");
+      showToast("พร้อมสำหรับคู่บัดดี้คู่ถัดไปแล้ว", "info");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
