@@ -67,17 +67,8 @@
       gap: 8px;
     }
 
-    .header-title {
-      font-size: 20px;
-      font-weight: 700;
-      margin: 0;
-    }
-
-    .header-sub {
-      font-size: 14px;
-      opacity: 0.92;
-      margin: 2px 0 0;
-    }
+    .header-title { font-size: 20px; font-weight: 700; margin: 0; }
+    .header-sub { font-size: 14px; opacity: 0.92; margin: 2px 0 0; }
 
     .sound-btn {
       background: rgba(255, 255, 255, 0.18);
@@ -126,11 +117,7 @@
       50% { transform: scale(1.06); }
     }
 
-    .screen {
-      display: none;
-      padding: 16px;
-    }
-
+    .screen { display: none; padding: 16px; }
     .screen.active { display: block; }
 
     .card {
@@ -142,29 +129,12 @@
       border: 1px solid #E5E7EB;
     }
 
-    .card-title {
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--primary);
-      margin: 0 0 8px;
-    }
-
-    .card-desc {
-      font-size: 16px;
-      color: var(--muted);
-      margin: 0 0 14px;
-    }
+    .card-title { font-size: 21px; font-weight: 700; color: var(--primary); margin: 0 0 8px; }
+    .card-desc { font-size: 16px; color: var(--muted); margin: 0 0 14px; }
 
     /* ฟอร์ม */
     .form-group { margin-bottom: 12px; }
-
-    .form-group label {
-      display: block;
-      font-weight: 700;
-      font-size: 16px;
-      margin-bottom: 5px;
-      color: var(--text);
-    }
+    .form-group label { display: block; font-weight: 700; font-size: 16px; margin-bottom: 5px; color: var(--text); }
 
     .form-control {
       width: 100%;
@@ -183,11 +153,7 @@
       box-shadow: 0 0 0 3px rgba(155, 28, 28, 0.12);
     }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .buddy-box {
       background: #F9FAFB;
@@ -197,12 +163,7 @@
       margin-bottom: 12px;
     }
 
-    .buddy-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--primary);
-      margin: 0 0 8px;
-    }
+    .buddy-title { font-size: 16px; font-weight: 700; color: var(--primary); margin: 0 0 8px; }
 
     /* ปุ่ม */
     .btn {
@@ -250,24 +211,12 @@
       margin-bottom: 8px;
     }
 
-    .movement-title {
-      font-size: 21px;
-      font-weight: 700;
-      color: #92400E;
-      margin: 0 0 6px;
-    }
-
-    .verify-msg {
-      font-size: 15px;
-      font-weight: 600;
-      margin-top: 4px;
-      min-height: 20px;
-    }
-
+    .movement-title { font-size: 21px; font-weight: 700; color: #92400E; margin: 0 0 6px; }
+    .verify-msg { font-size: 15px; font-weight: 600; margin-top: 4px; min-height: 20px; }
     .verify-ok { color: var(--success); }
     .verify-err { color: var(--danger); }
 
-    /* ตัวนับเขย่ามือถือ */
+    /* เขย่ามือถือ */
     .shake-meter-box {
       background: #F9FAFB;
       border: 2px solid var(--border);
@@ -277,12 +226,7 @@
       margin-bottom: 14px;
     }
 
-    .shake-count {
-      font-size: 46px;
-      font-weight: 700;
-      color: var(--primary);
-      line-height: 1.1;
-    }
+    .shake-count { font-size: 46px; font-weight: 700; color: var(--primary); line-height: 1.1; }
 
     .progress-bg {
       height: 16px;
@@ -309,7 +253,7 @@
       text-align: center;
     }
 
-    /* ภารกิจออกเสียงภาษาอังกฤษ */
+    /* ออกเสียงภาษาอังกฤษ */
     .word-card {
       background: var(--accent-bg);
       border: 2px solid var(--accent);
@@ -319,19 +263,8 @@
       margin-bottom: 14px;
     }
 
-    .word-en {
-      font-size: 42px;
-      font-weight: 700;
-      color: #1E3A8A;
-      letter-spacing: 1px;
-      margin: 4px 0;
-    }
-
-    .word-th {
-      font-size: 17px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
+    .word-en { font-size: 42px; font-weight: 700; color: #1E3A8A; letter-spacing: 1px; margin: 4px 0; }
+    .word-th { font-size: 17px; color: var(--muted); margin-bottom: 10px; }
 
     .heard-box {
       background: #FFFFFF;
@@ -357,17 +290,9 @@
       cursor: pointer;
     }
 
-    .mic-btn.listening {
-      background: #DC2626;
-      animation: pulse 0.9s infinite;
-    }
+    .mic-btn.listening { background: #DC2626; animation: pulse 0.9s infinite; }
 
-    .word-dots {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .word-dots { display: flex; justify-content: center; gap: 10px; margin-bottom: 12px; }
 
     .word-dot {
       padding: 4px 12px;
@@ -381,7 +306,49 @@
     .word-dot.done { background: var(--success); color: #FFFFFF; }
     .word-dot.current { background: var(--accent); color: #FFFFFF; }
 
-    /* ด่าน 1: คัดของจำเป็น */
+    /* ภารกิจที่ 4: ถ่ายภาพใบไม้ (HSL Color Check) */
+    .camera-label {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--success);
+      color: #FFFFFF;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .leaf-preview-wrap {
+      display: none;
+      text-align: center;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .leaf-preview-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+    }
+
+    .leaf-result-box {
+      display: none;
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .leaf-result-ok { background: var(--success-bg); border: 1.5px solid var(--success); color: var(--success); }
+    .leaf-result-err { background: var(--primary-light); border: 1.5px solid var(--danger); color: var(--danger); }
+
+    /* ด่าน 1 */
     .weight-panel {
       background: #F9FAFB;
       border: 1px solid var(--border);
@@ -390,20 +357,8 @@
       margin-bottom: 12px;
     }
 
-    .weight-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .items-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+    .weight-header { display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .items-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
 
     .item-card {
       background: #FFFFFF;
@@ -428,7 +383,7 @@
     .item-name { font-size: 15px; font-weight: 700; line-height: 1.3; }
     .item-weight { font-size: 13px; color: var(--muted); margin-top: 3px; }
 
-    /* ด่าน 2: จัดโซน */
+    /* ด่าน 2 */
     .chip-pool {
       display: flex;
       flex-wrap: wrap;
@@ -452,10 +407,7 @@
       cursor: pointer;
     }
 
-    .item-chip.active-chip {
-      background: var(--accent);
-      color: #FFFFFF;
-    }
+    .item-chip.active-chip { background: var(--accent); color: #FFFFFF; }
 
     .zone-box {
       border: 2px solid var(--border);
@@ -466,11 +418,7 @@
       cursor: pointer;
     }
 
-    .zone-box.highlight-zone {
-      border-color: var(--accent);
-      background: var(--accent-bg);
-    }
-
+    .zone-box.highlight-zone { border-color: var(--accent); background: var(--accent-bg); }
     .zone-title { font-size: 16px; font-weight: 700; color: var(--primary); margin: 0 0 2px; }
     .zone-hint { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
     .zone-items { display: flex; flex-wrap: wrap; gap: 6px; min-height: 32px; }
@@ -538,13 +486,7 @@
     }
 
     .total-banner .big-score { font-size: 42px; font-weight: 700; line-height: 1.1; }
-
-    .score-summary-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 12px 0;
-    }
+    .score-summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
 
     .score-tile {
       background: #F9FAFB;
@@ -557,19 +499,8 @@
     .score-tile-val { font-size: 24px; font-weight: 700; color: var(--primary); }
     .score-tile-label { font-size: 14px; color: var(--muted); }
 
-    .lb-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 16px;
-      margin-top: 8px;
-    }
-
-    .lb-table th, .lb-table td {
-      padding: 10px 8px;
-      border-bottom: 1px solid #E5E7EB;
-      text-align: left;
-    }
-
+    .lb-table { width: 100%; border-collapse: collapse; font-size: 16px; margin-top: 8px; }
+    .lb-table th, .lb-table td { padding: 10px 8px; border-bottom: 1px solid #E5E7EB; text-align: left; }
     .lb-table th { background: #F9FAFB; font-weight: 700; color: var(--primary); }
     .lb-table td.num, .lb-table th.num { text-align: right; }
     .rank-1 { background: #FEF9C3; font-weight: 700; }
@@ -586,6 +517,15 @@
     .sync-loading { background: var(--accent-bg); color: var(--accent); }
     .sync-ok { background: var(--success-bg); color: var(--success); }
     .sync-err { background: var(--primary-light); color: var(--danger); }
+
+    .result-leaf-thumb {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      margin-top: 8px;
+    }
 
     /* Toast */
     .toast {
@@ -626,17 +566,17 @@
       </div>
       <div id="statusBar" class="status-bar">
         <span id="stageLabel">เตรียมพร้อม</span>
-        <span id="groupBadge">หมู่ 1</span>
+        <span id="groupBadge">สีเหลือง1</span>
         <span id="timerPill" class="timer-pill">--:--</span>
       </div>
     </div>
 
-    <!-- หน้าจอ 1: ลงทะเบียนคู่บัดดี้พร้อมชื่อเล่น -->
+    <!-- หน้าจอ 1: ลงทะเบียนคู่บัดดี้ -->
     <div id="screen-setup" class="screen active">
       <div class="card">
         <h2 class="card-title">ลงทะเบียนคู่บัดดี้เข้าสู่ระบบ</h2>
         <p class="card-desc">
-          กรอกชื่อและชื่อเล่นของคู่หูให้ครบถ้วน เพื่อใช้ยืนยันตัวตนในภารกิจสื่อสารข้ามกลุ่มและสะสมคะแนนรายหมู่
+          เลือกห้องและหมู่สีของตนเอง กรอกชื่อและชื่อเล่นของคู่หูให้ครบถ้วน เพื่อทำภารกิจเคลื่อนไหว 4 ฐานและสะสมคะแนนรายหมู่
         </p>
 
         <div class="row-2">
@@ -660,14 +600,18 @@
           <div class="form-group">
             <label for="inpGroup">หมู่ / กลุ่ม</label>
             <select id="inpGroup" class="form-control">
-              <option value="หมู่ 1">หมู่ 1</option>
-              <option value="หมู่ 2">หมู่ 2</option>
-              <option value="หมู่ 3">หมู่ 3</option>
-              <option value="หมู่ 4">หมู่ 4</option>
-              <option value="หมู่ 5">หมู่ 5</option>
-              <option value="หมู่ 6">หมู่ 6</option>
-              <option value="หมู่ 7">หมู่ 7</option>
-              <option value="หมู่ 8">หมู่ 8</option>
+              <option value="สีเหลือง1">สีเหลือง1</option>
+              <option value="สีเหลือง2">สีเหลือง2</option>
+              <option value="สีชมพู1">สีชมพู1</option>
+              <option value="สีชมพู2">สีชมพู2</option>
+              <option value="สีเขียว1">สีเขียว1</option>
+              <option value="สีเขียว2">สีเขียว2</option>
+              <option value="สีแสด1">สีแสด1</option>
+              <option value="สีแสด2">สีแสด2</option>
+              <option value="สีฟ้า1">สีฟ้า1</option>
+              <option value="สีฟ้า2">สีฟ้า2</option>
+              <option value="สีม่วง1">สีม่วง1</option>
+              <option value="สีม่วง2">สีม่วง2</option>
             </select>
           </div>
         </div>
@@ -710,36 +654,36 @@
       </div>
     </div>
 
-    <!-- ภารกิจเคลื่อนไหวที่ 1: ถามชื่อเล่นเพื่อนต่างกลุ่ม 3 คน -->
+    <!-- ภารกิจเคลื่อนไหวที่ 1: ถามชื่อเล่นเพื่อนต่างหมู่ 3 คน -->
     <div id="screen-mv1" class="screen">
       <div class="card">
         <div class="movement-banner">
-          <div class="movement-badge">ภารกิจเคลื่อนไหวที่ 1 / 3</div>
-          <h2 class="movement-title">สื่อสารข้ามกลุ่ม: ถามชื่อเล่นเพื่อนต่างหมู่ 3 คน</h2>
+          <div class="movement-badge">ภารกิจเคลื่อนไหวที่ 1 / 4</div>
+          <h2 class="movement-title">สื่อสารข้ามหมู่: ถามชื่อเล่นเพื่อนต่างหมู่ 3 คน</h2>
           <p style="margin:0; font-size:16px;">
             ลุกเดินไปทักทายและถามชื่อเล่นเพื่อนที่อยู่ <strong>คนละหมู่กับตนเอง</strong> จำนวน 3 คน (ต้องสะกดตรงกับที่เพื่อนลงทะเบียนไว้ในระบบ)
           </p>
         </div>
 
         <div class="form-group">
-          <label for="friendNick1">ชื่อเล่นเพื่อนต่างกลุ่ม คนที่ 1</label>
+          <label for="friendNick1">ชื่อเล่นเพื่อนต่างหมู่ คนที่ 1</label>
           <input type="text" id="friendNick1" class="form-control" placeholder="กรอกชื่อเล่นเพื่อนคนที่ 1">
           <div id="fMsg1" class="verify-msg"></div>
         </div>
 
         <div class="form-group">
-          <label for="friendNick2">ชื่อเล่นเพื่อนต่างกลุ่ม คนที่ 2</label>
+          <label for="friendNick2">ชื่อเล่นเพื่อนต่างหมู่ คนที่ 2</label>
           <input type="text" id="friendNick2" class="form-control" placeholder="กรอกชื่อเล่นเพื่อนคนที่ 2">
           <div id="fMsg2" class="verify-msg"></div>
         </div>
 
         <div class="form-group">
-          <label for="friendNick3">ชื่อเล่นเพื่อนต่างกลุ่ม คนที่ 3</label>
+          <label for="friendNick3">ชื่อเล่นเพื่อนต่างหมู่ คนที่ 3</label>
           <input type="text" id="friendNick3" class="form-control" placeholder="กรอกชื่อเล่นเพื่อนคนที่ 3">
           <div id="fMsg3" class="verify-msg"></div>
         </div>
 
-        <button id="btnVerifyFriends" class="btn btn-primary" onclick="verifyFriendNicknames()">ตรวจสอบชื่อเล่นเพื่อนต่างกลุ่ม</button>
+        <button id="btnVerifyFriends" class="btn btn-primary" onclick="verifyFriendNicknames()">ตรวจสอบชื่อเล่นเพื่อนต่างหมู่</button>
         <button id="btnPassMv1" class="btn btn-success" style="display:none; margin-top:10px;" onclick="initStage1()">ผ่านภารกิจ! เริ่มจับเวลาด่านที่ 1</button>
       </div>
     </div>
@@ -773,7 +717,7 @@
     <div id="screen-mv2" class="screen">
       <div class="card">
         <div class="movement-banner">
-          <div class="movement-badge">ภารกิจเคลื่อนไหวที่ 2 / 3</div>
+          <div class="movement-badge">ภารกิจเคลื่อนไหวที่ 2 / 4</div>
           <h2 class="movement-title">สลับมือถือให้บัดดี้คนที่ 2 แล้วเขย่าปลดล็อก!</h2>
           <p style="margin:0; font-size:16px;">
             ส่งต่อมือถือให้คู่หูจับให้แน่น แล้วช่วยกันเชียร์ให้ <strong>เขย่ามือถือครบ 15 ครั้ง</strong> เพื่อกระชับเป้ก่อนจัดสมดุลน้ำหนัก
@@ -791,7 +735,6 @@
 
         <button id="btnEnableShake" class="btn btn-accent" onclick="activateShakeSensor()">เปิดเซ็นเซอร์และเริ่มเขย่ามือถือ</button>
 
-        <!-- โหมดสำรองกรณีอุปกรณ์ไม่มีเซ็นเซอร์หรือเบราว์เซอร์บล็อก -->
         <div id="shakeFallback" class="fallback-box">
           <p style="margin:0 0 10px; font-size:15px; color:#1E3A8A;">
             <strong>ไม่พบสัญญาณเซ็นเซอร์เขย่าบนอุปกรณ์นี้</strong><br>
@@ -842,10 +785,10 @@
     <div id="screen-mv3" class="screen">
       <div class="card">
         <div class="movement-banner">
-          <div class="movement-badge">ภารกิจเคลื่อนไหวที่ 3 / 3</div>
+          <div class="movement-badge">ภารกิจเคลื่อนไหวที่ 3 / 4</div>
           <h2 class="movement-title">ด่านรหัสเสียงภาษาอังกฤษ (Voice Check)</h2>
           <p style="margin:0; font-size:16px;">
-            ให้คู่บัดดี้สลับกันกดปุ่มไมโครโฟนแล้ว <strong>ออกเสียงคำศัพท์ภาษาอังกฤษให้ถูกต้องทั้ง 3 คำ</strong> จึงจะปลดล็อกด่านสุดท้าย
+            ให้คู่บัดดี้สลับกันกดปุ่มไมโครโฟนแล้ว <strong>ออกเสียงคำศัพท์ภาษาอังกฤษให้ถูกต้องทั้ง 3 คำ</strong> จึงจะปลดล็อกด่านที่ 3
           </p>
         </div>
 
@@ -859,12 +802,10 @@
         </div>
 
         <button id="btnMic" class="mic-btn" onclick="startVoiceRecognition()">🎙️ กดแล้วพูดคำศัพท์ภาษาอังกฤษ</button>
-
         <div id="heardBox" class="heard-box">กดปุ่มไมโครโฟนด้านบน แล้วพูดให้ชัดเจนใกล้ตัวเครื่อง</div>
 
-        <!-- โหมดสำรองกรณีเบราว์เซอร์ไม่รองรับไมโครโฟน หรือห้องเสียงดังมาก -->
         <div id="voiceFallback" class="fallback-box">
-          <p id="voiceFallbackText" style="margin:0 0 10px; font-size:15px; color:#1E3A8A;">
+          <p style="margin:0 0 10px; font-size:15px; color:#1E3A8A;">
             หากไมโครโฟนใช้งานไม่ได้หรือเสียงรอบข้างดังเกินไป ให้ออกเสียงคำนี้ให้คู่หูฟังชัดๆ แล้วพิมพ์คำศัพท์เพื่อยืนยัน:
           </p>
           <div class="row-2">
@@ -873,7 +814,7 @@
           </div>
         </div>
 
-        <button id="btnPassMv3" class="btn btn-success" style="display:none; margin-top:12px;" onclick="initStage3()">ออกเสียงผ่านครบ 3 คำ! เริ่มด่านสุดท้าย</button>
+        <button id="btnPassMv3" class="btn btn-success" style="display:none; margin-top:12px;" onclick="initStage3()">ออกเสียงผ่านครบ 3 คำ! เริ่มด่านที่ 3</button>
       </div>
     </div>
 
@@ -888,6 +829,30 @@
 
         <div id="stage3Feedback" class="feedback-box"></div>
         <button id="btnNextS3" class="btn btn-success" style="display:none;" onclick="nextScenario()">สถานการณ์ถัดไป</button>
+      </div>
+    </div>
+
+    <!-- ภารกิจเคลื่อนไหวที่ 4 (ปิดท้าย): ถ่ายภาพใบไม้สีเขียวและอัปโหลด -->
+    <div id="screen-mv4" class="screen">
+      <div class="card">
+        <div class="movement-banner">
+          <div class="movement-badge">ภารกิจเคลื่อนไหวที่ 4 / 4 (ภารกิจปิดท้าย)</div>
+          <h2 class="movement-title">สำรวจธรรมชาติ: ถ่ายภาพใบไม้สีเขียว</h2>
+          <p style="margin:0; font-size:16px;">
+            เดินไปสำรวจรอบบริเวณโรงเรียนกับคู่หู ถ่ายภาพ <strong>ใบไม้สีเขียวในระยะใกล้ให้ใบไม้อยู่กลางกรอบ</strong> เพื่อตรวจจับโทนสีธรรมชาติและอัปโหลดส่งครูเป็นหลักฐานปิดภารกิจ
+          </p>
+        </div>
+
+        <label for="leafCameraInput" class="camera-label">📷 เปิดกล้องถ่ายภาพใบไม้สีเขียว</label>
+        <input type="file" id="leafCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleLeafImageSelected(event)">
+
+        <div id="leafPreviewWrap" class="leaf-preview-wrap">
+          <img id="leafPreviewImg" class="leaf-preview-img" alt="ตัวอย่างภาพใบไม้">
+        </div>
+
+        <div id="leafResultBox" class="leaf-result-box"></div>
+
+        <button id="btnUploadLeaf" class="btn btn-primary" style="display:none;" onclick="uploadLeafAndFinish()">อัปโหลดภาพใบไม้และสรุปคะแนนหมู่</button>
       </div>
     </div>
 
@@ -922,10 +887,14 @@
             <div class="score-tile-label">โบนัสความเร็ว</div>
           </div>
         </div>
+        <div id="resLeafBox" style="display:none; margin-top:10px;">
+          <div style="font-size:15px; font-weight:700; color:var(--success);">หลักฐานภารกิจสำรวจใบไม้ (อัปโหลดเข้า Google Drive แล้ว)</div>
+          <img id="resLeafImg" class="result-leaf-thumb" alt="ภาพใบไม้ที่ส่งแล้ว">
+        </div>
       </div>
 
       <div class="card">
-        <h3 class="card-title">ตารางคะแนนสะสมรายหมู่</h3>
+        <h3 class="card-title">ตารางคะแนนสะสมรายหมู่ (12 หมู่)</h3>
         <div id="resultLbContent">กำลังอัปเดตตารางคะแนน...</div>
       </div>
 
@@ -942,6 +911,7 @@
     /* ================= ข้อมูลเนื้อหาเกม ================= */
     const MAX_WEIGHT = 6.5;
     const SHAKE_TARGET = 15;
+    const LEAF_GREEN_THRESHOLD = 18; // เกณฑ์สีเขียวธรรมชาติขั้นต่ำบริเวณกรอบกลางภาพ (%)
 
     const VOICE_WORDS = [
       { word: "cat", read: "แคท (แมว)", accept: ["cat", "cats", "kat"] },
@@ -1008,7 +978,7 @@
     let stageTimeLeft = 0;
     let totalElapsedSec = 0;
 
-    // สถานะเซ็นเซอร์เขย่า
+    // เซ็นเซอร์เขย่า
     let shakeCount = 0;
     let shakeActive = false;
     let motionDetected = false;
@@ -1016,15 +986,19 @@
     let lastAcc = { x: null, y: null, z: null };
     let sensorTimeout = null;
 
-    // สถานะเสียงพูดภาษาอังกฤษ
+    // เสียงพูดภาษาอังกฤษ
     let voiceIndex = 0;
     let voiceFailCount = 0;
     let recognition = null;
     let isListening = false;
 
+    // ภาพใบไม้
+    let leafImageBase64 = "";
+    let leafPassedCheck = false;
+
     let state = {
       classroom: "ม.2/1",
-      groupName: "หมู่ 1",
+      groupName: "สีเหลือง1",
       player1: "",
       nick1: "",
       player2: "",
@@ -1035,10 +1009,12 @@
       s3Index: 0,
       s3Answered: false,
       scores: { s1: 0, s2: 0, s3: 0, bonus: 0, total: 0 },
+      leafGreenPct: 0,
+      leafPhotoUrl: "",
       lastPayload: null
     };
 
-    /* ================= ฟังก์ชันเรียก API (Cross-Origin Safe) ================= */
+    /* ================= API Calls ================= */
     async function callGasPost(payload) {
       const res = await fetch(API_URL, {
         method: "POST",
@@ -1140,7 +1116,7 @@
         }
         if (stageTimeLeft <= 0) {
           stopStageTimer();
-          showToast("หมดเวลาด่านนี้ ระบบตรวจคำตอบอัตโนมัติ", "error");
+          showToast("หมดเวลาด่านนี้ ระบบดำเนินการต่ออัตโนมัติ", "error");
           if (onTimeout) onTimeout();
         }
       }, 1000);
@@ -1163,7 +1139,7 @@
       else pill.classList.remove("urgent");
     }
 
-    /* ================= 1. ลงทะเบียนชื่อเล่น ================= */
+    /* ================= ลงทะเบียนคู่บัดดี้ ================= */
     async function registerAndStart() {
       const p1 = document.getElementById("inpP1").value.trim();
       const nick1 = document.getElementById("inpNick1").value.trim();
@@ -1183,6 +1159,8 @@
       state.player2 = p2;
       state.nick2 = nick2;
       state.scores = { s1: 0, s2: 0, s3: 0, bonus: 0, total: 0 };
+      state.leafGreenPct = 0;
+      state.leafPhotoUrl = "";
       totalElapsedSec = 0;
 
       const btn = document.getElementById("btnStartGame");
@@ -1216,11 +1194,11 @@
       }
     }
 
-    /* ================= ภารกิจเคลื่อนไหวที่ 1: ถามชื่อเล่นเพื่อนต่างกลุ่ม 3 คน ================= */
+    /* ================= ภารกิจเคลื่อนไหวที่ 1: ถามชื่อเล่นเพื่อนต่างหมู่ 3 คน ================= */
     function initMovement1() {
       stopStageTimer();
-      document.getElementById("stageLabel").textContent = "ภารกิจเคลื่อนไหว 1";
-      document.getElementById("timerPill").textContent = "ไม่มีเวลา";
+      document.getElementById("stageLabel").textContent = "ภารกิจเคลื่อนไหว 1/4";
+      document.getElementById("timerPill").textContent = "สื่อสาร";
       ["friendNick1", "friendNick2", "friendNick3"].forEach(function (id) {
         document.getElementById(id).value = "";
         document.getElementById(id).disabled = false;
@@ -1241,7 +1219,7 @@
 
       if (!n1 || !n2 || !n3) {
         playTone("err");
-        showToast("กรุณากรอกชื่อเล่นเพื่อนต่างกลุ่มให้ครบทั้ง 3 ช่อง", "error");
+        showToast("กรุณากรอกชื่อเล่นเพื่อนต่างหมู่ให้ครบทั้ง 3 ช่อง", "error");
         return;
       }
 
@@ -1284,7 +1262,7 @@
         showToast("ตรวจสอบไม่สำเร็จ: " + err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "ตรวจสอบชื่อเล่นเพื่อนต่างกลุ่ม";
+        btn.textContent = "ตรวจสอบชื่อเล่นเพื่อนต่างหมู่";
       }
     }
 
@@ -1401,7 +1379,7 @@
       motionDetected = false;
       lastAcc = { x: null, y: null, z: null };
 
-      document.getElementById("stageLabel").textContent = "ภารกิจเคลื่อนไหว 2";
+      document.getElementById("stageLabel").textContent = "ภารกิจเคลื่อนไหว 2/4";
       document.getElementById("timerPill").textContent = "เขย่ามือถือ";
       document.getElementById("shakeCounter").textContent = "0 / " + SHAKE_TARGET;
       document.getElementById("shakeBar").style.width = "0%";
@@ -1438,7 +1416,6 @@
         window.addEventListener("devicemotion", handleDeviceMotion);
         showToast("เริ่มเขย่ามือถือให้ครบ 15 ครั้งได้เลย!", "info");
 
-        // หากภายใน 4 วินาทีไม่มีสัญญาณจากเซ็นเซอร์ (เช่น เปิดบนคอมพิวเตอร์) ให้เปิดโหมดสำรองอัตโนมัติ
         clearTimeout(sensorTimeout);
         sensorTimeout = setTimeout(function () {
           if (!motionDetected && shakeCount < SHAKE_TARGET) {
@@ -1614,7 +1591,7 @@
       voiceFailCount = 0;
       isListening = false;
 
-      document.getElementById("stageLabel").textContent = "ภารกิจเคลื่อนไหว 3";
+      document.getElementById("stageLabel").textContent = "ภารกิจเคลื่อนไหว 3/4";
       document.getElementById("timerPill").textContent = "ออกเสียง EN";
       document.getElementById("btnPassMv3").style.display = "none";
       document.getElementById("btnMic").style.display = "block";
@@ -1623,7 +1600,6 @@
       renderVoiceStep();
       showScreen("screen-mv3");
 
-      // ตรวจสอบว่ารองรับ Web Speech API หรือไม่
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
         document.getElementById("heardBox").innerHTML =
@@ -1788,7 +1764,7 @@
       document.getElementById("stageLabel").textContent = "ด่านที่ 3/3 (แก้วิกฤต)";
       showScreen("screen-stage3");
       renderScenario();
-      startStageTimer(90, finishGame);
+      startStageTimer(90, initMovement4);
     }
 
     function renderScenario() {
@@ -1832,7 +1808,9 @@
       fb.classList.add("active");
 
       const nextBtn = document.getElementById("btnNextS3");
-      nextBtn.textContent = (state.s3Index < STAGE3_SCENARIOS.length - 1) ? "ไปสถานการณ์ถัดไป" : "สรุปผลและส่งคะแนนรายหมู่";
+      nextBtn.textContent = (state.s3Index < STAGE3_SCENARIOS.length - 1)
+        ? "ไปสถานการณ์ถัดไป"
+        : "ไปภารกิจเคลื่อนไหวที่ 4 (ถ่ายภาพใบไม้)";
       nextBtn.style.display = "block";
     }
 
@@ -1841,7 +1819,176 @@
         state.s3Index += 1;
         renderScenario();
       } else {
+        initMovement4();
+      }
+    }
+
+    /* ================= ภารกิจเคลื่อนไหวที่ 4: ถ่ายภาพใบไม้ + HSL Color Check ================= */
+    function initMovement4() {
+      stopStageTimer();
+      leafImageBase64 = "";
+      leafPassedCheck = false;
+      state.leafGreenPct = 0;
+      state.leafPhotoUrl = "";
+
+      document.getElementById("stageLabel").textContent = "ภารกิจเคลื่อนไหว 4/4";
+      document.getElementById("timerPill").textContent = "ถ่ายใบไม้";
+      document.getElementById("leafCameraInput").value = "";
+      document.getElementById("leafPreviewWrap").style.display = "none";
+      document.getElementById("leafResultBox").style.display = "none";
+      document.getElementById("btnUploadLeaf").style.display = "none";
+      document.getElementById("btnUploadLeaf").disabled = false;
+      document.getElementById("btnUploadLeaf").textContent = "อัปโหลดภาพใบไม้และสรุปคะแนนหมู่";
+
+      showScreen("screen-mv4");
+    }
+
+    function handleLeafImageSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          processLeafImage(img);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /**
+     * ย่อขนาดภาพสำหรับอัปโหลด (สูงสุด 800px) และวิเคราะห์โทนสีเขียวธรรมชาติ (HSL) บริเวณกลางกรอบ
+     */
+    function processLeafImage(img) {
+      // 1. ย่อภาพสำหรับอัปโหลด
+      const maxDim = 800;
+      let targetW = img.width;
+      let targetH = img.height;
+      if (targetW > targetH && targetW > maxDim) {
+        targetH = Math.round(targetH * (maxDim / targetW));
+        targetW = maxDim;
+      } else if (targetH >= targetW && targetH > maxDim) {
+        targetW = Math.round(targetW * (maxDim / targetH));
+        targetH = maxDim;
+      }
+
+      const uploadCanvas = document.createElement("canvas");
+      uploadCanvas.width = targetW;
+      uploadCanvas.height = targetH;
+      const uCtx = uploadCanvas.getContext("2d");
+      uCtx.drawImage(img, 0, 0, targetW, targetH);
+      leafImageBase64 = uploadCanvas.toDataURL("image/jpeg", 0.72);
+
+      // แสดงภาพตัวอย่าง
+      document.getElementById("leafPreviewImg").src = leafImageBase64;
+      document.getElementById("leafPreviewWrap").style.display = "block";
+
+      // 2. วิเคราะห์สีเขียวธรรมชาติ (HSL) บนแคนวาสขนาดเบา (180x180)
+      const sampleSize = 180;
+      const sampleCanvas = document.createElement("canvas");
+      sampleCanvas.width = sampleSize;
+      sampleCanvas.height = sampleSize;
+      const sCtx = sampleCanvas.getContext("2d");
+      sCtx.drawImage(img, 0, 0, sampleSize, sampleSize);
+
+      // โฟกัสพื้นที่กรอบกลาง 60% ของภาพ (ลดผลกระทบจากพื้นดินหรือท้องฟ้า)
+      const margin = Math.floor(sampleSize * 0.2);
+      const regionSize = sampleSize - (margin * 2);
+      const imgData = sCtx.getImageData(margin, margin, regionSize, regionSize).data;
+
+      let greenPixels = 0;
+      const totalPixels = regionSize * regionSize;
+
+      for (let i = 0; i < imgData.length; i += 4) {
+        const r = imgData[i] / 255;
+        const g = imgData[i + 1] / 255;
+        const b = imgData[i + 2] / 255;
+
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        const l = (max + min) / 2;
+        const d = max - min;
+
+        if (d === 0) continue;
+
+        const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        let h = 0;
+        if (max === r) {
+          h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+        } else if (max === g) {
+          h = ((b - r) / d + 2) * 60;
+        } else {
+          h = ((r - g) / d + 4) * 60;
+        }
+
+        // โทนสีเขียวธรรมชาติของใบไม้ (ใบอ่อนเหลืองเขียวถึงใบแก่เขียวเข้ม)
+        if (h >= 55 && h <= 165 && s >= 0.15 && l >= 0.10 && l <= 0.85) {
+          greenPixels += 1;
+        }
+      }
+
+      const greenPct = Math.round((greenPixels / totalPixels) * 100);
+      state.leafGreenPct = greenPct;
+
+      const resultBox = document.getElementById("leafResultBox");
+      const uploadBtn = document.getElementById("btnUploadLeaf");
+      resultBox.style.display = "block";
+
+      if (greenPct >= LEAF_GREEN_THRESHOLD) {
+        leafPassedCheck = true;
+        resultBox.className = "leaf-result-box leaf-result-ok";
+        resultBox.innerHTML =
+          "✅ <strong>ตรวจสอบผ่าน! พบโทนสีเขียวธรรมชาติ " + greenPct + "%</strong><br>" +
+          "กดปุ่มด้านล่างเพื่ออัปโหลดภาพเก็บใน Google Drive และสรุปคะแนนรวมของหมู่";
+        uploadBtn.style.display = "block";
+        playTone("ok");
+        vibrateDevice(70);
+        showToast("ตรวจจับโทนใบไม้สีเขียวผ่านเกณฑ์ (" + greenPct + "%)", "success");
+      } else {
+        leafPassedCheck = false;
+        resultBox.className = "leaf-result-box leaf-result-err";
+        resultBox.innerHTML =
+          "❌ <strong>ยังไม่ผ่านเกณฑ์ (พบโทนสีเขียวธรรมชาติ " + greenPct + "% ต้องมีอย่างน้อย " + LEAF_GREEN_THRESHOLD + "%)</strong><br>" +
+          "กรุณาขยับกล้องเข้าใกล้ใบไม้สีเขียวมากขึ้น ให้ใบไม้อยู่กลางกรอบแล้วถ่ายใหม่อีกครั้ง";
+        uploadBtn.style.display = "none";
+        playTone("err");
+        vibrateDevice([80, 50, 80]);
+        showToast("ไม่พบใบไม้สีเขียวชัดเจน กรุณาถ่ายใกล้ขึ้นและลองใหม่", "error");
+      }
+    }
+
+    async function uploadLeafAndFinish() {
+      if (!leafPassedCheck || !leafImageBase64) {
+        showToast("กรุณาถ่ายภาพใบไม้สีเขียวให้ผ่านเกณฑ์ก่อน", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btnUploadLeaf");
+      btn.disabled = true;
+      btn.textContent = "กำลังอัปโหลดภาพใบไม้เข้า Google Drive...";
+
+      try {
+        const res = await callGasPost({
+          action: "uploadLeafPhoto",
+          classroom: state.classroom,
+          groupName: state.groupName,
+          nick1: state.nick1,
+          nick2: state.nick2,
+          imageBase64: leafImageBase64
+        });
+
+        if (!res.success) throw new Error(res.message || "อัปโหลดไม่สำเร็จ");
+
+        state.leafPhotoUrl = res.thumbnailUrl || "";
+        showToast("อัปโหลดภาพใบไม้เรียบร้อยแล้ว!", "success");
         finishGame();
+      } catch (err) {
+        playTone("err");
+        showToast("อัปโหลดภาพไม่สำเร็จ (" + err.message + ") กรุณากดลองอีกครั้ง", "error");
+        btn.disabled = false;
+        btn.textContent = "ลองอัปโหลดภาพใบไม้อีกครั้ง";
       }
     }
 
@@ -1859,13 +2006,20 @@
 
       document.getElementById("resTotalScore").textContent = state.scores.total + " / 100";
       document.getElementById("resMeta").textContent =
-        state.groupName + " (" + state.classroom + ") • " + state.nick1 + " และ " + state.nick2 +
+        "หมู่ " + state.groupName + " (" + state.classroom + ") • " + state.nick1 + " และ " + state.nick2 +
         " • เวลาเล่น 3 ด่าน " + totalElapsedSec + " วินาที";
 
       document.getElementById("resS1").textContent = state.scores.s1 + "/30";
       document.getElementById("resS2").textContent = state.scores.s2 + "/30";
       document.getElementById("resS3").textContent = state.scores.s3 + "/30";
       document.getElementById("resBonus").textContent = "+" + state.scores.bonus;
+
+      if (leafImageBase64) {
+        document.getElementById("resLeafImg").src = leafImageBase64;
+        document.getElementById("resLeafBox").style.display = "block";
+      } else {
+        document.getElementById("resLeafBox").style.display = "none";
+      }
 
       state.lastPayload = {
         action: "submitScore",
@@ -1880,7 +2034,9 @@
         s3: state.scores.s3,
         bonus: state.scores.bonus,
         total: state.scores.total,
-        elapsedSec: totalElapsedSec
+        elapsedSec: totalElapsedSec,
+        leafGreenPct: state.leafGreenPct,
+        leafPhotoUrl: state.leafPhotoUrl
       };
 
       playTone("win");
@@ -1959,6 +2115,8 @@
       ["inpP1", "inpNick1", "inpP2", "inpNick2"].forEach(function (id) {
         document.getElementById(id).value = "";
       });
+      leafImageBase64 = "";
+      leafPassedCheck = false;
       document.getElementById("setupLeaderboardCard").style.display = "none";
       showScreen("screen-setup");
       showToast("พร้อมสำหรับคู่บัดดี้คู่ถัดไปแล้ว", "info");
